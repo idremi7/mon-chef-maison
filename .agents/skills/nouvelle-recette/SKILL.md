@@ -5,18 +5,20 @@ description: >-
   liste d'épicerie du carnet Mon Chef Maison selon les conventions du projet
   (français, Letter paysage recto-verso, couleurs web + N&B à l'impression,
   grille 3+2). Utiliser dès que l'utilisateur demande une nouvelle recette, une
-  analyse de circulaire Maxi ou l'ajout d'un plat au carnet.
+  analyse de circulaire Maxi, l'ajout d'un plat au carnet ou la clôture d'une
+  épicerie terminée.
 ---
 
-# Nouvelle recette — Mon Chef Maison
+# Nouvelle recette & cycle d'épicerie — Mon Chef Maison
 
-Procédure standard pour ajouter une recette économique au carnet `Mon Chef Maison` et garder l'accueil et la liste d'épicerie synchronisés.
+Procédure standard pour ajouter une recette économique au carnet `Mon Chef Maison`, maintenir `data/inventaire.json` et archiver les listes d'épicerie terminées.
 
-## Étapes
+## Ajouter une nouvelle recette
 
 1. **Lire le contexte du projet**
-   - Lire `README.md` pour les préférences (épicerie Maxi, 4 portions par défaut, restrictions éventuelles).
-   - Lire `listes/liste-epicerie.html` et lister `recettes/` pour repérer les ingrédients déjà prévus et les restes à rentabiliser.
+   - Lire `README.md` pour les préférences (Maxi Sherbrooke, 4 portions par défaut, formats de viande ~1 kg coupés en 2 moitiés).
+   - Lire `data/inventaire.json` pour repérer ce qui est déjà au congélateur, au frigo ou dans le garde-manger.
+   - Lire `listes/liste-epicerie.html` et lister `recettes/`.
 
 2. **Créer la fiche recette `recettes/recette-<slug>.html`**
    - Utiliser **strictement** la feuille de style partagée via `<link rel="stylesheet" href="../styles/recette.css" />` dans `<head>` — ne jamais dupliquer le bloc `<style>` en ligne.
@@ -36,8 +38,22 @@ Procédure standard pour ajouter une recette économique au carnet `Mon Chef Mai
 
 4. **Mettre à jour `index.html` et `listes/liste-epicerie.html`**
    - Ajouter la carte `<a class="card" href="recettes/recette-<slug>.html">` dans `index.html`.
-   - Mettre à jour le résumé de `.list-card` dans `index.html` (nombre de portions et fourchette de coût).
-   - Mettre à jour `listes/liste-epicerie.html` : ajouter les nouveaux ingrédients et prix (base circulaire Maxi), actualiser le garde-manger et recalculer le coût total et par portion dans `.summary-box`. Conserver les classes et l'ID `#progress-badge` / `#btn-reset` ainsi que le script de cases à cocher interactives.
+   - Mettre à jour la carte `Épicerie` dans `index.html` (retirer la classe `.done` si la liste passe d'un état en attente à une liste active, indiquer portions et coût estimé).
+   - Mettre à jour `listes/liste-epicerie.html` : inclure les nouveaux ingrédients et prix (base circulaire Maxi, en tenant compte des barquettes ~1 kg pour la viande hachée), les cases à cocher interactives (`localStorage`), le compteur `#progress-badge`, le bouton `#btn-reset` et un lien vers `plan-prep.html`.
 
 5. **Vérification finale**
-   - Vérifier que `recettes/recette-<slug>.html` référence `../styles/recette.css`, qu'aucun fichier `.jpg` référencé ne manque dans `recettes/`, et que tous les liens depuis `index.html` pointent vers les bons fichiers.
+   - Vérifier que `recettes/recette-<slug>.html` référence `../styles/recette.css`, qu'aucun fichier `.jpg` référencé ne manque dans `recettes/`, et que tous les liens relatifs résolvent.
+
+## Clôturer une épicerie terminée
+
+Dès que l'utilisateur indique que son épicerie est terminée (ou fournit la photo de son reçu) :
+
+1. **Archiver dans `listes/archives/AAAA-MM-JJ.html`**
+   - Reporter les prix réels des articles prévus sur la liste (en **excluant** du total de la liste les ajouts non prévus comme lait, beurre, margarine, huile, collations).
+   - Distinguer clairement le **total réel de la liste** vs la **part consommée cette semaine** (en soustrayant la part mise au congélateur, ex. ~500 g d'une barquette d'1 kg).
+2. **Mettre à jour `data/inventaire.json`**
+   - Ajouter les nouveaux surplus au `congelateur`, `frigo` et `garde_manger` avec `quantite`, `date_achat` et `cout_estime` pour le congélateur.
+3. **Réinitialiser `listes/liste-epicerie.html`**
+   - Remplacer la liste active par l'état propre « Aucune liste d'épicerie en attente » avec liens vers `plan-prep.html` et la dernière archive `archives/AAAA-MM-JJ.html`.
+4. **Mettre à jour `index.html`**
+   - Passer la carte Épicerie en `.list-card.done` (« ✓ Aucune épicerie en attente ») pointant vers l'archive récente avec le résumé des coûts.

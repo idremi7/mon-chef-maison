@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive d'épicerie — 13 déc. 2026 — Mon Chef Maison</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf9;
+      --ink: #1f2421;
+      --muted: #5c635c;
+      --accent: #b84a27;
+      --accent-dark: #8f3519;
+      --herb: #3b6e4c;
+      --line: #c96a3b;
+      --border: #e4dacb;
+      --soft: #fdf5e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+
+    .toolbar {
+      max-width: 780px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 0.52rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .btn-link:hover {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      padding: 0.52rem 1.15rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 1.8rem 2.1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      border-bottom: 2.5px solid var(--line);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--herb);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .meta span strong {
+      color: var(--ink);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin: 1rem 0 0.45rem;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 0.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.5rem;
+    }
+
+    td {
+      padding: 0.36rem 0.25rem;
+      border-bottom: 1px dashed #bdbdbd;
+      font-size: 0.94rem;
+      vertical-align: baseline;
+    }
+
+    td.check {
+      width: 28px;
+      font-size: 1.05rem;
+      color: var(--herb);
+      font-weight: 700;
+    }
+
+    td.price {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--accent-dark);
+      width: 185px;
+    }
+
+    .note-col {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    .summary-box {
+      margin-top: 1.15rem;
+      border: 1.5px solid #e7cfa8;
+      border-left: 5px solid var(--accent);
+      background: var(--soft);
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      gap: 1rem;
+    }
+
+    .summary-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0.25rem 0 0;
+    }
+
+    @media (max-width: 600px) {
+      .sheet {
+        padding: 1.25rem;
+      }
+      td.price {
+        width: auto;
+      }
+      .summary-row {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+
+    @page {
+      size: letter;
+      margin: 1cm;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --paper: #ffffff;
+        --ink: #111111;
+        --muted: #4a4a4a;
+        --accent: #111111;
+        --accent-dark: #111111;
+        --herb: #111111;
+        --line: #222222;
+        --border: #cfcfcf;
+        --soft: #f7f7f7;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      td.price {
+        color: #111111;
+      }
+      .summary-box {
+        background: #f7f7f7;
+        border: 2px solid #222222;
+        border-radius: 6px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn-link" href="../../index.html">← Retour au carnet</a>
+    <div class="toolbar-actions">
+      <a class="btn-link" href="../plan-prep.html">Plan de préparation →</a>
+      <button class="btn-print" onclick="window.print()">🖨️ Imprimer l'archive</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="eyebrow">Archive d'épicerie complétée • 13 déc. 2026 • Maxi Sherbrooke</div>
+      <h1>Poulet rôti, Soupe-repas &amp; Pâté chinois</h1>
+      <div class="meta">
+        <span><strong>Total réel de la liste (hors ajouts garde-manger) :</strong> 49,13 $</span>
+        <span><strong>Coût consommé cette semaine :</strong> ~34,85 $ <em>(vs estimation ~32,82 $ ; ~14,28 $ congelés)</em></span>
+      </div>
+    </header>
+
+    <h2 class="section-title">Viandes</h2>
+    <table>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Pilons de poulet</strong> <span class="note-col">(estimé ~6,01 $)</span></td>
+        <td class="price">5,67 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Porc haché</strong> <span class="note-col">(~1 kg : ~500 g semaine + ~500 g congelé)</span></td>
+        <td class="price">11,99 $ <span class="note-col">(~6,00 $ sem.)</span></td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Bœuf haché mi-maigre</strong> <span class="note-col">(~1 kg : ~500 g semaine + ~500 g congelé)</span></td>
+        <td class="price">16,56 $ <span class="note-col">(~8,28 $ sem.)</span></td>
+      </tr>
+    </table>
+
+    <h2 class="section-title">Fruits &amp; légumes</h2>
+    <table>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Pommes de terre Russet</strong> (sac 10 lb)</td>
+        <td class="price">1,99 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Carottes</strong> (sac 3 lb)</td>
+        <td class="price">2,49 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Couronne de brocoli</strong> (1 ch.)</td>
+        <td class="price">2,49 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Bulbes d'ail</strong> (paquet 90 g)</td>
+        <td class="price">1,00 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Oignons jaunes</strong> <span class="note-col">(déjà en stock à la maison)</span></td>
+        <td class="price">0,00 $</td>
+      </tr>
+    </table>
+
+    <h2 class="section-title">Conserves &amp; bouillons</h2>
+    <table>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Bouillon de poulet Sans Nom</strong> (900 ml) <span class="note-col">(estimé 1,25 $)</span></td>
+        <td class="price">1,50 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Tomates en dés Unico</strong> (796 ml)</td>
+        <td class="price">1,33 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Haricots Unico</strong> (540 ml)</td>
+        <td class="price">1,33 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Maïs en crème Sans Nom</strong> (398 ml)</td>
+        <td class="price">1,39 $</td>
+      </tr>
+      <tr>
+        <td class="check">☑</td>
+        <td><strong>Maïs en grains Sans Nom</strong> (341 ml)</td>
+        <td class="price">1,39 $</td>
+      </tr>
+    </table>
+
+    <div class="summary-box">
+      <div class="summary-row">
+        <span>Total réel des articles de la liste (avant taxes, 0 $ taxe)</span>
+        <span>49,13 $</span>
+      </div>
+      <div class="summary-row">
+        <span>Part consommée pour les 3 recettes cette semaine</span>
+        <span>~34,85 $</span>
+      </div>
+      <p class="summary-sub">
+        Soit environ <strong>2,18 $ à 2,90 $ par portion</strong> pour 12 à 16 repas complets — très proche de l'estimation initiale (~32,82 $), puisque <strong>~14,28 $</strong> (~500 g de bœuf haché + ~500 g de porc haché) ont été mis au congélateur pour de prochaines semaines.
+      </p>
+      <p class="summary-sub">
+        <em>Note :</em> Les achats hors-recette / réapprovisionnement général sur le reçu (huile d'olive 9,99 $, beurre 6,00 $, margarine 3,99 $, lait 2 % 4,77 $, pains Melba 3,50 $) sont exclus de ce calcul et ajoutés à l'inventaire.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

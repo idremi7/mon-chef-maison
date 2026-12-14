@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liste d'épicerie — Poulet rôti &amp; Soupe-repas</title>
+  <title>Liste d'épicerie — Mon Chef Maison</title>
   <style>
     :root {
       --bg: #f6f1e7;
@@ -24,264 +24,106 @@
 
     body {
       margin: 0;
-      padding: 1.5rem 1rem 3rem;
+      padding: 2rem 1rem 3rem;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .toolbar {
-      max-width: 780px;
-      margin: 0 auto 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    .toolbar-note {
-      font-size: 0.9rem;
-      color: var(--muted);
+    .top-bar {
+      margin-bottom: 1rem;
     }
 
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .progress-badge {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--herb);
-      background: var(--paper);
-      border: 1.5px solid var(--border);
-      padding: 0.42rem 0.75rem;
-      border-radius: 6px;
-    }
-
-    .btn-reset {
+    .btn-back {
+      display: inline-block;
       background: var(--paper);
       color: var(--ink);
       border: 1.5px solid var(--border);
-      padding: 0.55rem 0.9rem;
+      padding: 0.48rem 0.9rem;
       font-size: 0.9rem;
       font-weight: 600;
       border-radius: 6px;
-      cursor: pointer;
+      text-decoration: none;
     }
 
-    .btn-reset:hover {
+    .btn-back:hover {
       background: var(--soft);
       border-color: var(--accent);
     }
 
-    .btn-print {
-      background: var(--accent);
-      color: #ffffff;
-      border: 2px solid var(--accent);
-      padding: 0.55rem 1.2rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .btn-print:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-    }
-
-    .sheet {
-      max-width: 780px;
-      margin: 0 auto;
+    .status-card {
       background: var(--paper);
-      border: 1px solid var(--border);
-      padding: 1.8rem 2.1rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    header {
-      border-bottom: 2.5px solid var(--line);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.15rem;
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--herb);
+      border-radius: 10px;
+      padding: 1.75rem 1.85rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     }
 
     .eyebrow {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--herb);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.3rem;
     }
 
     h1 {
-      margin: 0 0 0.45rem;
-      font-size: 1.7rem;
+      margin: 0 0 0.65rem;
+      font-size: 1.65rem;
       line-height: 1.2;
       color: var(--ink);
     }
 
-    .meta {
+    p {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem 1.4rem;
-      font-size: 0.92rem;
-      color: var(--muted);
+      gap: 0.7rem;
+      align-items: center;
     }
 
-    .meta span strong {
-      color: var(--ink);
-    }
-
-    .section-title {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-dark);
-      margin: 1rem 0 0.45rem;
-      border-bottom: 1.5px solid var(--line);
-      padding-bottom: 0.25rem;
-    }
-
-    .section-title:first-of-type {
-      margin-top: 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 0.5rem;
-    }
-
-    table tr {
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.12s ease, opacity 0.12s ease;
-    }
-
-    table tr:hover {
-      background: var(--soft);
-    }
-
-    table tr.checked td {
-      opacity: 0.55;
-      text-decoration: line-through;
-    }
-
-    table tr.checked td.check {
-      text-decoration: none;
-      color: var(--herb);
-      font-weight: 700;
-    }
-
-    td {
-      padding: 0.36rem 0.25rem;
-      border-bottom: 1px dashed #bdbdbd;
-      font-size: 0.94rem;
-      vertical-align: baseline;
-    }
-
-    td.check {
-      width: 28px;
-      font-size: 1.05rem;
-      color: var(--herb);
-    }
-
-    td.price {
-      text-align: right;
-      white-space: nowrap;
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      padding: 0.6rem 1.15rem;
+      border-radius: 6px;
+      font-size: 0.93rem;
       font-weight: 600;
-      color: var(--accent-dark);
-      width: 150px;
+      text-decoration: none;
     }
 
-    td.note-col {
-      color: var(--muted);
-      font-size: 0.86rem;
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
     }
 
-    .summary-box {
-      margin-top: 1.15rem;
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--ink);
       border: 1.5px solid #e7cfa8;
-      border-left: 5px solid var(--accent);
-      background: var(--soft);
-      padding: 0.9rem 1.1rem;
-      border-radius: 0 6px 6px 0;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-
-    .summary-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .pantry-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.25rem 1.5rem;
-      list-style: none;
-      padding: 0;
-      margin: 0.4rem 0 0;
-    }
-
-    .pantry-grid li {
+      padding: 0.58rem 1rem;
+      border-radius: 6px;
       font-size: 0.9rem;
-      padding: 0.24rem 0.35rem;
-      border-radius: 4px;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.12s ease, opacity 0.12s ease;
+      font-weight: 600;
+      text-decoration: none;
     }
 
-    .pantry-grid li:hover {
-      background: var(--soft);
-    }
-
-    .pantry-grid li::before {
-      content: "☐ ";
-      color: var(--herb);
-      font-size: 0.98rem;
-    }
-
-    .pantry-grid li.checked {
-      opacity: 0.55;
-      text-decoration: line-through;
-    }
-
-    .pantry-grid li.checked::before {
-      content: "☑ ";
-      font-weight: 700;
-    }
-
-    @media (max-width: 600px) {
-      .sheet {
-        padding: 1.25rem;
-      }
-      .pantry-grid {
-        grid-template-columns: 1fr;
-      }
-      td.price {
-        width: auto;
-      }
-    }
-
-    @page {
-      size: letter;
-      margin: 1cm;
+    .btn-secondary:hover {
+      border-color: var(--accent);
     }
 
     @media print {
@@ -291,9 +133,7 @@
         --ink: #111111;
         --muted: #4a4a4a;
         --accent: #111111;
-        --accent-dark: #111111;
         --herb: #111111;
-        --line: #222222;
         --border: #cfcfcf;
         --soft: #f7f7f7;
       }
@@ -301,233 +141,34 @@
         background: #ffffff;
         padding: 0;
       }
-      .toolbar {
+      .top-bar {
         display: none;
       }
-      .sheet {
-        border: none;
+      .status-card {
         box-shadow: none;
-        padding: 0;
-        margin: 0;
-        max-width: 100%;
-      }
-      td.price {
-        color: #111111;
-      }
-      table tr.checked td,
-      .pantry-grid li.checked {
-        opacity: 1;
-        text-decoration: none;
-      }
-      .summary-box {
-        background: #f7f7f7;
         border: 2px solid #222222;
-        border-radius: 6px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
       }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <span class="toolbar-note">Format Letter • Couleurs web / Noir &amp; blanc à l'impression • Cliquer pour cocher</span>
-    <div class="toolbar-actions">
-      <span class="progress-badge" id="progress-badge">0 / 0 cochés</span>
-      <button class="btn-reset" id="btn-reset" type="button">↺ Tout décocher</button>
-      <button class="btn-print" onclick="window.print()">🖨️ Imprimer la liste</button>
+  <div class="container">
+    <div class="top-bar">
+      <a class="btn-back" href="../index.html">← Retour au carnet</a>
     </div>
-  </div>
 
-  <main class="sheet">
-    <header>
-      <div class="eyebrow">Liste d'épicerie combinée • 3 recettes (12 à 16 portions au total)</div>
-      <h1>Poulet rôti, Soupe-repas &amp; Pâté chinois</h1>
-      <div class="meta">
-        <span><strong>Base de prix :</strong> Circulaire Maxi (10–16 déc. 2026)</span>
-        <span><strong>Coût estimé :</strong> ~31,49 $ à 32,82 $</span>
-      </div>
-    </header>
-
-    <h2 class="section-title">Viandes</h2>
-    <table>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Pilons de poulet</strong> (format club, env. 2,2–2,5 lb)</td>
-        <td class="price">2,44 $/lb (~6,01 $)</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Porc haché mi-maigre</strong> (env. 1 lb / 454 g)</td>
-        <td class="price">4,49 $/lb (~4,49 $)</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Bœuf haché maigre</strong> (env. 1 lb / 454 g — spécial Maxi)</td>
-        <td class="price">4,97 $/lb (~4,97 $)</td>
-      </tr>
-    </table>
-
-    <h2 class="section-title">Fruits &amp; légumes</h2>
-    <table>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Pommes de terre Russet</strong> (sac 10 lb — restes pour la semaine)</td>
-        <td class="price">1,99 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Carottes</strong> (sac 3 lb — couvre les 2 recettes + restes)</td>
-        <td class="price">2,49 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Oignons jaunes</strong> (sac 3 lb — couvre les 2 recettes + restes)</td>
-        <td class="price">2,49 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Couronne de brocoli</strong> (1 ch.)</td>
-        <td class="price">2,49 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Bulbes d'ail</strong> (paquet 90 g)</td>
-        <td class="price">1,00 $</td>
-      </tr>
-    </table>
-
-    <h2 class="section-title">Conserves &amp; bouillons</h2>
-    <table>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Bouillon</strong> poulet ou bœuf (900 ml)</td>
-        <td class="price">1,25 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Tomates en conserve</strong> en dés (796 ml)</td>
-        <td class="price">1,33 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Légumineuses en conserve</strong> (540 ml) <span class="note-col">(facultatif)</span></td>
-        <td class="price">1,33 $</td>
-      </tr>
-      <tr>
-        <td class="check">☐</td>
-        <td><strong>Maïs en crème</strong> (398 ml) + <strong>Maïs en grains</strong> (341 ml)</td>
-        <td class="price">~2,98 $ (2 × ~1,49 $)</td>
-      </tr>
-    </table>
-
-    <h2 class="section-title">À vérifier dans votre garde-manger</h2>
-    <ul class="pantry-grid">
-      <li>Huile (olive ou végétale — 5 c. à s.)</li>
-      <li>Beurre (2 c. à s.) &amp; lait (⅓ tasse)</li>
-      <li>Herbes séchées (thym, origan ou italien)</li>
-      <li>Paprika (1½ c. à thé)</li>
-      <li>Sel et poivre</li>
-      <li>Pain croûté ou craquelins (optionnel)</li>
-    </ul>
-
-    <div class="summary-box">
-      <div class="summary-row">
-        <span>Coût total estimé (avant taxes)</span>
-        <span>~31,49 $ (ou 32,82 $ avec légumineuses)</span>
-      </div>
-      <p class="summary-sub">
-        Soit environ <strong>2,05 $ à 2,62 $ par portion</strong> pour 12 à 16 repas complets — en rentabilisant les sacs de pommes de terre Russet, carottes, oignons et ail sur les 3 recettes.
+    <main class="status-card">
+      <div class="eyebrow">Épicerie de la semaine complétée ✓</div>
+      <h1>Aucune liste d'épicerie en attente</h1>
+      <p>
+        Ta dernière épicerie (13 déc. 2026 — Maxi Sherbrooke) a été archivée.
+        Utilise le plan de préparation pour cuisiner et congeler les surplus, ou reviens ici lors de la prochaine circulaire Maxi.
       </p>
-    </div>
-  </main>
-
-  <script>
-    (function () {
-      var STORAGE_KEY = "mon-chef-maison:liste-epicerie:v1";
-      var rows = Array.prototype.slice.call(document.querySelectorAll("table tr"));
-      var pantryItems = Array.prototype.slice.call(document.querySelectorAll(".pantry-grid li"));
-      var items = rows.concat(pantryItems);
-      var badge = document.getElementById("progress-badge");
-      var resetBtn = document.getElementById("btn-reset");
-
-      function loadState() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return [];
-          var parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (_) {
-          return [];
-        }
-      }
-
-      function saveState() {
-        try {
-          var checkedIndices = [];
-          items.forEach(function (el, idx) {
-            if (el.classList.contains("checked")) {
-              checkedIndices.push(idx);
-            }
-          });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIndices));
-        } catch (_) {}
-      }
-
-      function updateBadge() {
-        var count = items.filter(function (el) {
-          return el.classList.contains("checked");
-        }).length;
-        if (badge) {
-          badge.textContent = count + " / " + items.length + " cochés";
-        }
-      }
-
-      function setChecked(el, checked) {
-        el.classList.toggle("checked", checked);
-        el.setAttribute("aria-checked", checked ? "true" : "false");
-        var checkCell = el.querySelector("td.check");
-        if (checkCell) {
-          checkCell.textContent = checked ? "☑" : "☐";
-        }
-      }
-
-      var saved = loadState();
-      items.forEach(function (el, idx) {
-        el.setAttribute("role", "checkbox");
-        el.setAttribute("tabindex", "0");
-        setChecked(el, saved.indexOf(idx) !== -1);
-
-        el.addEventListener("click", function () {
-          setChecked(el, !el.classList.contains("checked"));
-          saveState();
-          updateBadge();
-        });
-
-        el.addEventListener("keydown", function (event) {
-          if (event.key === " " || event.key === "Enter") {
-            event.preventDefault();
-            setChecked(el, !el.classList.contains("checked"));
-            saveState();
-            updateBadge();
-          }
-        });
-      });
-
-      if (resetBtn) {
-        resetBtn.addEventListener("click", function () {
-          items.forEach(function (el) {
-            setChecked(el, false);
-          });
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (_) {}
-          updateBadge();
-        });
-      }
-
-      updateBadge();
-    })();
-  </script>
+      <div class="actions">
+        <a class="btn-primary" href="plan-prep.html">Ouvrir le plan de préparation →</a>
+        <a class="btn-secondary" href="archives/2026-12-13.html">Voir l'archive du 13 déc. 2026 (49,13 $ / ~34,85 $ consommés)</a>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

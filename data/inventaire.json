@@ -1,0 +1,75 @@
+{
+  "derniere_mise_a_jour": "2026-12-13",
+  "succursale": "Maxi Sherbrooke (secteur J1J)",
+  "congelateur": [
+    {
+      "item": "Bœuf haché mi-maigre",
+      "quantite": "~500 g (~1,1 lb)",
+      "date_achat": "2026-12-13",
+      "cout_estime": 8.28,
+      "note": "Moitié restante d'un paquet d'1 kg (galette plate)"
+    },
+    {
+      "item": "Porc haché",
+      "quantite": "~500 g (~1,1 lb)",
+      "date_achat": "2026-12-13",
+      "cout_estime": 6.00,
+      "note": "Moitié restante d'un paquet d'1 kg (galette plate)"
+    }
+  ],
+  "frigo": [
+    {
+      "item": "Carottes",
+      "quantite": "Restes sac 3 lb",
+      "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Beurre",
+      "quantite": "1 brique entamée",
+      "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Margarine Becel",
+      "quantite": "1 contenant",
+      "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Lait 2 %",
+      "quantite": "1 contenant",
+      "date_achat": "2026-12-13"
+    }
+  ],
+  "garde_manger": [
+    {
+      "item": "Pommes de terre Russet",
+      "quantite": "Restes sac 10 lb",
+      "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Oignons jaunes",
+      "quantite": "En stock"
+    },
+    {
+      "item": "Ail",
+      "quantite": "Restes paquet 90 g",
+      "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Huile d'olive",
+      "quantite": "1 bouteille",
+      "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Herbes séchées (thym, origan, italien)",
+      "quantite": "En stock"
+    },
+    {
+      "item": "Paprika",
+      "quantite": "En stock"
+    },
+    {
+      "item": "Sel et poivre",
+      "quantite": "En stock"
+    }
+  ]
+}
