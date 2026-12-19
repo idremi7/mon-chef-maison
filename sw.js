@@ -1,5 +1,5 @@
 /* Service Worker — Mon Chef Maison (App Shell léger + cache runtime) */
-const SHELL_CACHE = 'mcm-shell-v1';
+const SHELL_CACHE = 'mcm-shell-v2';
 const IMAGE_CACHE = 'mcm-images-v1';
 const VALID_CACHES = [SHELL_CACHE, IMAGE_CACHE];
 
@@ -8,12 +8,14 @@ const APP_SHELL = [
   './index.html',
   './recettes.html',
   './listes/liste-epicerie.html',
+  './listes/inventaire.html',
   './listes/plan-prep.html',
   './listes/banque-recettes.html',
   './styles/app.css',
   './styles/recette.css',
   './scripts/pwa.js',
   './scripts/recettes-catalogue.js',
+  './scripts/inventaire-data.js',
   './scripts/recette-app.js',
   './assets/icon-180.png',
   './assets/icon-192.png',

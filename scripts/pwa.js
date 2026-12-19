@@ -71,6 +71,12 @@
         hasBadge: true
       },
       {
+        id: 'stock',
+        label: 'Stock',
+        href: `${base}listes/inventaire.html`,
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>'
+      },
+      {
         id: 'prep',
         label: 'Prep',
         href: `${base}listes/plan-prep.html`,

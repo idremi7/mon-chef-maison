@@ -323,6 +323,7 @@
       <div class="filter-scroll-wrap">
         <div class="filter-bar" role="group" aria-label="Filtrer par catégorie">
           <button type="button" class="filter-chip" data-filter="tout" aria-pressed="true">Tout</button>
+          <button type="button" class="filter-chip" data-filter="en_stock" aria-pressed="false">✓ Faisable en stock</button>
           <button type="button" class="filter-chip" data-filter="vegetarien" aria-pressed="false">🌱 Végétarien</button>
           <button type="button" class="filter-chip" data-filter="poulet" aria-pressed="false">Poulet</button>
           <button type="button" class="filter-chip" data-filter="porc" aria-pressed="false">Porc</button>
@@ -363,10 +364,12 @@
   </div>
 
   <script src="./scripts/recettes-catalogue.js"></script>
+  <script src="./scripts/inventaire-data.js"></script>
   <script src="./scripts/pwa.js" data-base="./" data-active="recettes"></script>
   <script>
     (function () {
       const cat = window.MCM_CATALOGUE;
+      const invApi = window.MCM_INVENTAIRE;
       const grid = document.getElementById('recipes-grid');
       const searchInput = document.getElementById('recipe-search');
       const clearBtn = document.getElementById('search-clear');
@@ -384,8 +387,10 @@
         menuCounterText.textContent = count <= 1 ? `${count} au menu` : `${count} au menu`;
       }
 
-      function matchesRecipe(r) {
-        if (activeFilter !== 'tout' && !r.filtres.includes(activeFilter)) {
+      function matchesRecipe(r, stockEval) {
+        if (activeFilter === 'en_stock') {
+          if (!stockEval || stockEval.manquants.length > 1) return false;
+        } else if (activeFilter !== 'tout' && !r.filtres.includes(activeFilter)) {
           return false;
         }
         if (query) {
@@ -398,12 +403,26 @@
       function render() {
         const menuSet = new Set(cat.getMenuSlugs());
         const cookedMap = cat.getCookedMap();
-        const filtered = cat.RECETTES.filter(matchesRecipe);
+        const invState = invApi ? invApi.loadState() : null;
+        const evalMap = new Map();
+        if (invApi && invState) {
+          cat.RECETTES.forEach((r) => evalMap.set(r.slug, invApi.evaluateRecipe(r, invState)));
+        }
+        const filtered = cat.RECETTES.filter((r) => matchesRecipe(r, evalMap.get(r.slug)));
 
         grid.innerHTML = '';
         filtered.forEach((r, idx) => {
           const inMenu = menuSet.has(r.slug);
           const isCooked = !!cookedMap[r.slug];
+          const ev = evalMap.get(r.slug);
+          let stockLine = '';
+          if (ev) {
+            if (ev.statut === 'prete') {
+              stockLine = `<p class="card-meta" style="color:var(--herb);font-weight:700;">✓ Prête avec votre stock (${ev.count}/${ev.total})</p>`;
+            } else {
+              stockLine = `<p class="card-meta">Stock : ${ev.count}/${ev.total} • Manque ${ev.manquants.join(', ')}</p>`;
+            }
+          }
 
           const article = document.createElement('article');
           article.className = 'card' + (isCooked ? ' is-cooked' : '');
@@ -419,6 +438,7 @@
                 <span class="card-tag">${r.tag}</span>
                 <h2 class="card-title">${r.titre}</h2>
                 <p class="card-meta">${r.meta}</p>
+                ${stockLine}
               </div>
             </a>
             <div class="card-actions">

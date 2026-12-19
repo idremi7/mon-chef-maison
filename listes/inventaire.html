@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b84a27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Mon Chef Maison" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icon-180.png" />
+  <title>Mon inventaire &amp; recettes faisables — Mon Chef Maison</title>
+  <link rel="stylesheet" href="../styles/app.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1.25rem 3rem;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2.5px solid var(--line);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--herb);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .alert-banner {
+      background: var(--soft);
+      border: 1.5px solid #e7cfa8;
+      border-left: 5px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.3rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .alert-banner strong {
+      color: var(--ink);
+    }
+
+    h2.section-title {
+      font-size: 1.02rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin: 0 0 0.85rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    /* Section : Recettes faisables */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .match-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .match-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .match-card.status-prete {
+      border-left: 5px solid var(--herb);
+    }
+
+    .match-card.status-presque {
+      border-left: 5px solid var(--line);
+    }
+
+    .match-card.status-manque {
+      border-left: 5px solid var(--border);
+    }
+
+    .match-top {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .match-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .match-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .match-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.25rem;
+    }
+
+    .match-badge.prete {
+      background: var(--herb-soft);
+      color: var(--herb);
+      border: 1px solid var(--herb-border);
+    }
+
+    .match-badge.presque {
+      background: var(--soft);
+      color: var(--accent-dark);
+      border: 1px solid #e7cfa8;
+    }
+
+    .match-badge.manque {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .match-title {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.28;
+    }
+
+    .match-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .match-title a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    .match-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .match-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--herb);
+      transition: width 0.2s ease;
+    }
+
+    .match-card.status-presque .match-bar-fill {
+      background: var(--line);
+    }
+
+    .match-card.status-manque .match-bar-fill {
+      background: var(--muted);
+    }
+
+    .match-details {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .match-missing {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .match-ready-text {
+      color: var(--herb);
+      font-weight: 600;
+    }
+
+    .match-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .match-actions a,
+    .match-actions button {
+      flex: 1;
+      min-height: 38px;
+      font-size: 0.84rem;
+      padding: 0.4rem 0.65rem;
+    }
+
+    /* Section : Gestion rapide du stock */
+    .quick-add {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 680px) {
+      .quick-add {
+        grid-template-columns: 2fr 1fr 0.75fr 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .quick-add input,
+    .quick-add select,
+    .stock-search {
+      font-size: 1rem; /* >= 16px anti-zoom iOS */
+      font-family: inherit;
+      padding: 0.55rem 0.8rem;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .stock-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .zone-tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 0.15rem;
+    }
+
+    .zone-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zone-chip {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .zone-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .stock-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .stock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .stock-row:last-child {
+      border-bottom: none;
+    }
+
+    .stock-row.is-out {
+      background: rgba(246, 241, 231, 0.55);
+    }
+
+    .stock-row.is-out .stock-name {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .stock-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .stock-toggle {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1.5px solid var(--herb-border);
+      background: var(--herb-soft);
+      color: var(--herb);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .stock-toggle[aria-pressed="false"] {
+      border-color: var(--border);
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .stock-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      display: block;
+    }
+
+    .stock-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stock-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .stock-zone-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .stock-mini-btn {
+      min-height: 36px;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stock-mini-btn:hover {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body data-nav-primary="true">
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">Mini gestionnaire • Congélateur • Frigo • Garde-manger</div>
+        <h1>Mon stock &amp; recettes faisables</h1>
+        <p class="subtitle">Cochez ce qui est en stock ou épuisé pour voir instantanément quelles recettes vous pouvez cuisiner.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-app-secondary" id="btn-export-json">Exporter JSON</button>
+        <button type="button" class="btn-app-secondary" id="btn-reset-inv">Recharger du carnet</button>
+      </div>
+    </header>
+
+    <div class="alert-banner" id="inv-alert" hidden></div>
+
+    <section aria-labelledby="matches-heading">
+      <h2 class="section-title" id="matches-heading">
+        <span>Que puis-je cuisiner maintenant ?</span>
+        <span class="section-count" id="matches-summary" role="status" aria-live="polite"></span>
+      </h2>
+      <div class="match-grid" id="match-grid"></div>
+    </section>
+
+    <section aria-labelledby="stock-heading">
+      <h2 class="section-title" id="stock-heading">
+        <span>Gérer mon inventaire</span>
+        <span class="section-count" id="stock-summary"></span>
+      </h2>
+
+      <form class="quick-add" id="quick-add-form">
+        <input type="text" id="add-item-name" placeholder="Ajouter un aliment (ex. Pilons de poulet, Brocoli…)" required />
+        <input type="text" id="add-item-qty" placeholder="Quantité (ex. 1 paquet)" />
+        <input type="number" id="add-item-price" placeholder="Prix $" step="0.01" min="0" inputmode="decimal" aria-label="Coût estimé en dollars (optionnel)" />
+        <select id="add-item-zone" aria-label="Emplacement">
+          <option value="frigo">🧊 Frigo</option>
+          <option value="congelateur">❄️ Congélateur</option>
+          <option value="garde_manger">🥫 Garde-manger</option>
+        </select>
+        <button type="submit" class="btn-app-primary">+ Ajouter</button>
+      </form>
+
+      <div class="stock-controls">
+        <input type="search" id="stock-search" class="stock-search" placeholder="Filtrer le stock (ex. bœuf, tomates, quinoa, beurre…)" autocomplete="off" />
+        <div class="zone-tabs" role="group" aria-label="Filtrer par emplacement">
+          <button type="button" class="zone-chip" data-zone="tout" aria-pressed="true">Tout</button>
+          <button type="button" class="zone-chip" data-zone="congelateur" aria-pressed="false">❄️ Congélateur</button>
+          <button type="button" class="zone-chip" data-zone="frigo" aria-pressed="false">🧊 Frigo</button>
+          <button type="button" class="zone-chip" data-zone="garde_manger" aria-pressed="false">🥫 Garde-manger</button>
+          <button type="button" class="zone-chip" data-zone="epuise" aria-pressed="false">Épuisés</button>
+        </div>
+      </div>
+
+      <ul class="stock-list" id="stock-list"></ul>
+      <div class="empty-state" id="stock-empty" hidden>
+        <h3>Aucun article dans cette vue</h3>
+        <p>Modifiez le filtre ou ajoutez un aliment ci-dessus.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="../scripts/recettes-catalogue.js"></script>
+  <script src="../scripts/inventaire-data.js"></script>
+  <script src="../scripts/pwa.js" data-base="../" data-active="stock"></script>
+  <script>
+    (function () {
+      const invApi = window.MCM_INVENTAIRE;
+      const catApi = window.MCM_CATALOGUE;
+
+      const alertEl = document.getElementById('inv-alert');
+      const matchGrid = document.getElementById('match-grid');
+      const matchesSummary = document.getElementById('matches-summary');
+      const stockSummary = document.getElementById('stock-summary');
+      const stockList = document.getElementById('stock-list');
+      const stockEmpty = document.getElementById('stock-empty');
+      const searchInput = document.getElementById('stock-search');
+      const zoneBtns = Array.from(document.querySelectorAll('.zone-chip'));
+      const addForm = document.getElementById('quick-add-form');
+      const addName = document.getElementById('add-item-name');
+      const addQty = document.getElementById('add-item-qty');
+      const addPrice = document.getElementById('add-item-price');
+      const addZone = document.getElementById('add-item-zone');
+      const exportBtn = document.getElementById('btn-export-json');
+      const resetBtn = document.getElementById('btn-reset-inv');
+
+      const zoneLabels = {
+        congelateur: '❄️ Congélateur',
+        frigo: '🧊 Frigo',
+        garde_manger: '🥫 Garde-manger'
+      };
+
+      let state = invApi.loadState();
+      let activeZone = 'tout';
+      let query = '';
+
+      function renderBanner() {
+        const parts = [];
+        if (state.consigne_planification && state.consigne_planification.objectif) {
+          parts.push(`<strong>Consigne active (${state.consigne_planification.periode_active || ''}) :</strong> ${state.consigne_planification.objectif}`);
+        }
+        if (state.note_inventaire) {
+          parts.push(`<strong>Rappel :</strong> ${state.note_inventaire}`);
+        }
+        if (parts.length > 0) {
+          alertEl.innerHTML = parts.join('<br />');
+          alertEl.hidden = false;
+        } else {
+          alertEl.hidden = true;
+        }
+      }
+
+      function renderMatches() {
+        const results = invApi.evaluateAllRecipes(state);
+        const menuSet = new Set(catApi.getMenuSlugs());
+        const readyCount = results.filter((r) => r.statut === 'prete').length;
+        const nearCount = results.filter((r) => r.statut === 'presque').length;
+
+        matchesSummary.textContent = `${readyCount} prête${readyCount > 1 ? 's' : ''} • ${nearCount} presque prête${nearCount > 1 ? 's' : ''}`;
+        matchGrid.innerHTML = '';
+
+        results.forEach((res) => {
+          const r = res.recipe;
+          const inMenu = menuSet.has(r.slug);
+          const card = document.createElement('article');
+          card.className = `match-card status-${res.statut}`;
+
+          let badgeText = `Manque ${res.manquants.length} ingrédients`;
+          if (res.statut === 'prete') badgeText = `✓ Prête à cuisiner (${res.count}/${res.total})`;
+          else if (res.statut === 'presque') badgeText = `Presque prête — manque ${res.manquants.length}`;
+
+          const detailsHtml =
+            res.manquants.length === 0
+              ? `<span class="match-ready-text">Tous les ingrédients clés sont en stock !</span>`
+              : `<span>Manque : <span class="match-missing">${res.manquants.join(', ')}</span></span>`;
+
+          card.innerHTML = `
+            <div class="match-top">
+              <img class="match-thumb" src="../${r.image}" alt="${r.alt}" />
+              <div class="match-info">
+                <span class="match-badge ${res.statut}">${badgeText}</span>
+                <h3 class="match-title"><a href="../${r.url}">${r.titre}</a></h3>
+              </div>
+            </div>
+            <div class="match-bar" aria-hidden="true">
+              <div class="match-bar-fill" style="width:${res.pct}%"></div>
+            </div>
+            <div class="match-details">${detailsHtml}</div>
+            <div class="match-actions">
+              <a class="btn-app-secondary" href="../${r.url}">Ouvrir la fiche</a>
+              <button type="button" class="card-action-btn" aria-pressed="${inMenu ? 'true' : 'false'}">
+                ${inMenu ? '✓ Au menu' : '+ Menu semaine'}
+              </button>
+            </div>
+          `;
+
+          const menuBtn = card.querySelector('.card-action-btn');
+          menuBtn.addEventListener('click', () => {
+            const added = catApi.toggleMenuSlug(r.slug);
+            menuBtn.setAttribute('aria-pressed', added ? 'true' : 'false');
+            menuBtn.textContent = added ? '✓ Au menu' : '+ Menu semaine';
+            if (window.MCM_UI) {
+              window.MCM_UI.showToast(
+                added ? 'Ajoutée au Menu de la semaine' : 'Retirée du Menu de la semaine',
+                'Voir',
+                '../index.html'
+              );
+            }
+          });
+
+          matchGrid.appendChild(card);
+        });
+      }
+
+      function renderStock() {
+        const all = state.items || [];
+        const inStockCount = all.filter((it) => it.enStock !== false).length;
+        stockSummary.textContent = `${inStockCount} en stock / ${all.length} articles`;
+
+        const filtered = all.filter((it) => {
+          if (activeZone === 'epuise') {
+            if (it.enStock !== false) return false;
+          } else if (activeZone !== 'tout' && it.zone !== activeZone) {
+            return false;
+          }
+          if (query) {
+            const h = invApi.normalizeText(`${it.item} ${it.quantite || ''} ${it.note || ''}`);
+            return h.includes(query);
+          }
+          return true;
+        });
+
+        stockList.innerHTML = '';
+        stockEmpty.hidden = filtered.length > 0;
+        stockList.hidden = filtered.length === 0;
+
+        filtered.forEach((it) => {
+          const isIn = it.enStock !== false;
+          const li = document.createElement('li');
+          li.className = 'stock-row' + (isIn ? '' : ' is-out');
+
+          const metaParts = [it.quantite || 'En stock'];
+          if (typeof it.cout_estime === 'number' && Number.isFinite(it.cout_estime)) {
+            metaParts.push(`${it.cout_estime.toFixed(2).replace('.', ',')} $`);
+          }
+          if (it.date_achat) metaParts.push(`achat ${it.date_achat}`);
+          if (it.note) metaParts.push(it.note);
+
+          const moveTarget = it.zone === 'congelateur' ? 'frigo' : it.zone === 'frigo' ? 'congelateur' : null;
+          const moveLabel = it.zone === 'congelateur' ? '→ Frigo' : '→ Congélo';
+
+          li.innerHTML = `
+            <div class="stock-left">
+              <button
+                type="button"
+                class="stock-toggle"
+                aria-pressed="${isIn ? 'true' : 'false'}"
+                aria-label="${isIn ? 'Marquer épuisé' : 'Remettre en stock'} : ${it.item}"
+                title="${isIn ? 'En stock (cliquer si épuisé)' : 'Épuisé (cliquer pour remettre en stock)'}"
+              >${isIn ? '✓' : '—'}</button>
+              <div>
+                <span class="stock-name"></span>
+                <span class="stock-meta"></span>
+              </div>
+            </div>
+            <div class="stock-actions">
+              <span class="stock-zone-tag">${zoneLabels[it.zone] || it.zone}</span>
+              ${moveTarget ? `<button type="button" class="stock-mini-btn" data-move="${moveTarget}">${moveLabel}</button>` : ''}
+              ${it.custom ? '<button type="button" class="stock-mini-btn" data-del="1" aria-label="Supprimer">✕</button>' : ''}
+            </div>
+          `;
+
+          li.querySelector('.stock-name').textContent = it.item;
+          li.querySelector('.stock-meta').textContent = metaParts.join(' • ');
+
+          li.querySelector('.stock-toggle').addEventListener('click', () => {
+            it.enStock = !isIn;
+            invApi.saveState(state);
+            renderMatches();
+            renderStock();
+          });
+
+          const moveBtn = li.querySelector('[data-move]');
+          if (moveBtn) {
+            moveBtn.addEventListener('click', () => {
+              it.zone = moveBtn.dataset.move;
+              invApi.saveState(state);
+              renderStock();
+              if (window.MCM_UI) window.MCM_UI.showToast(`${it.item} déplacé (${zoneLabels[it.zone]})`);
+            });
+          }
+
+          const delBtn = li.querySelector('[data-del]');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => {
+              state.items = state.items.filter((x) => x.id !== it.id);
+              invApi.saveState(state);
+              renderMatches();
+              renderStock();
+            });
+          }
+
+          stockList.appendChild(li);
+        });
+      }
+
+      addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = addName.value.trim();
+        if (!name) return;
+        const parsedPrice = parseFloat(addPrice.value);
+        state.items.unshift({
+          id: `custom_${Date.now()}`,
+          zone: addZone.value,
+          item: name,
+          quantite: addQty.value.trim() || 'En stock',
+          date_achat: new Date().toISOString().slice(0, 10),
+          cout_estime: Number.isFinite(parsedPrice) && parsedPrice >= 0 ? Math.round(parsedPrice * 100) / 100 : null,
+          note: 'Ajouté depuis l\'app',
+          enStock: true,
+          custom: true
+        });
+        invApi.saveState(state);
+        addName.value = '';
+        addQty.value = '';
+        addPrice.value = '';
+        renderMatches();
+        renderStock();
+        if (window.MCM_UI) window.MCM_UI.showToast(`${name} ajouté au stock ✓`);
+      });
+
+      searchInput.addEventListener('input', () => {
+        query = invApi.normalizeText(searchInput.value);
+        renderStock();
+      });
+
+      zoneBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeZone = btn.dataset.zone;
+          zoneBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderStock();
+        });
+      });
+
+      exportBtn.addEventListener('click', () => {
+        const jsonStr = invApi.buildExportJson(state);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'inventaire.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (window.MCM_UI) window.MCM_UI.showToast('inventaire.json téléchargé ✓');
+      });
+
+      resetBtn.addEventListener('click', async () => {
+        if (!window.MCM_UI) return;
+        const ok = await window.MCM_UI.confirmDialog({
+          title: 'Recharger l\'inventaire du carnet ?',
+          message: 'Vos ajustements locaux seront remplacés par la version enregistrée dans data/inventaire.json.',
+          confirmLabel: 'Recharger',
+          cancelLabel: 'Annuler'
+        });
+        if (ok) {
+          state = await invApi.resetFromSource('../');
+          renderBanner();
+          renderMatches();
+          renderStock();
+          window.MCM_UI.showToast('Inventaire rechargé depuis le carnet.');
+        }
+      });
+
+      invApi.syncFromJsonIfNeeded('../').then((fresh) => {
+        state = fresh;
+        renderBanner();
+        renderMatches();
+        renderStock();
+      });
+
+      window.addEventListener('pageshow', () => {
+        state = invApi.loadState();
+        renderMatches();
+        renderStock();
+      });
+    })();
+  </script>
+</body>
+</html>

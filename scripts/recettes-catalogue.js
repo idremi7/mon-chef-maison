@@ -17,6 +17,16 @@
       filtres: ['poulet'],
       motsCles: 'poulet pilons ail legumes pommes de terre carottes plaque four roti',
       menuParDefaut: true,
+      ingredientsCles: [
+        { nom: 'Pilons de poulet', cles: ['pilon', 'pilons de poulet', 'haut de cuisse', 'hauts de cuisses', 'poitrine de poulet', 'poitrines de poulet', 'poulet entier'] },
+        { nom: 'Pommes de terre', cles: ['pommes de terre', 'pomme de terre', 'russet'] },
+        { nom: 'Carottes', cles: ['carotte'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Brocoli', cles: ['brocoli'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Huile', cles: ['huile'] },
+        { nom: 'Thym & paprika', cles: ['thym', 'herbes', 'paprika'] }
+      ],
       imagesEtapes: [
         'recettes/poulet-etape-1.jpg',
         'recettes/poulet-etape-2.jpg',
@@ -37,6 +47,16 @@
       filtres: ['porc', 'congelable'],
       motsCles: 'soupe porc hache legumes tomates carottes pommes de terre chaudron congelable',
       menuParDefaut: true,
+      ingredientsCles: [
+        { nom: 'Porc haché', cles: ['porc hache'] },
+        { nom: 'Pommes de terre', cles: ['pommes de terre', 'pomme de terre', 'russet'] },
+        { nom: 'Carottes', cles: ['carotte'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Tomates en dés', cles: ['tomates en des', 'tomates italiennes'] },
+        { nom: 'Bouillon (poulet ou bœuf)', cles: ['bouillon'] },
+        { nom: 'Huile & herbes', cles: ['huile', 'herbes', 'thym', 'origan'] }
+      ],
       imagesEtapes: [
         'recettes/soupe-decoupe.jpg',
         'recettes/soupe-etape-1.jpg',
@@ -58,6 +78,17 @@
       filtres: ['boeuf', 'congelable'],
       motsCles: 'pate chinois boeuf hache mais creme grains pommes de terre puree four congelable',
       menuParDefaut: true,
+      ingredientsCles: [
+        { nom: 'Bœuf haché', cles: ['boeuf hache'] },
+        { nom: 'Pommes de terre', cles: ['pommes de terre', 'pomme de terre', 'russet'] },
+        { nom: 'Beurre ou margarine', cles: ['beurre', 'margarine'] },
+        { nom: 'Lait', cles: ['lait 2', 'lait evapore', 'lait'] },
+        { nom: 'Carottes', cles: ['carotte'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Maïs en crème', cles: ['mais en creme'] },
+        { nom: 'Maïs en grains', cles: ['mais en grains'] }
+      ],
       imagesEtapes: [
         'recettes/pate-chinois-decoupe.jpg',
         'recettes/pate-chinois-etape-1.jpg',
@@ -79,6 +110,20 @@
       filtres: ['vegetarien', 'congelable'],
       motsCles: 'chili vegetarien vege haricots rouges noirs mais quinoa poivron lime congelable flexitarien',
       menuParDefaut: true,
+      ingredientsCles: [
+        { nom: 'Haricots rouges', cles: ['haricots rouges', 'haricot rouge'] },
+        { nom: 'Haricots noirs', cles: ['haricots noirs', 'haricot noir'] },
+        { nom: 'Tomates en dés', cles: ['tomates en des', 'tomates italiennes'] },
+        { nom: 'Maïs en grains', cles: ['mais en grains'] },
+        { nom: 'Quinoa', cles: ['quinoa'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Carottes', cles: ['carotte'] },
+        { nom: 'Poivron rouge', cles: ['poivron'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Jus de lime', cles: ['lime'] },
+        { nom: 'Poudre de chili', cles: ['poudre de chili', 'chili'] },
+        { nom: 'Cumin moulu', cles: ['cumin'] }
+      ],
       imagesEtapes: [
         'recettes/chili-vegetarien-decoupe.jpg',
         'recettes/chili-vegetarien-etape-1.jpg',
