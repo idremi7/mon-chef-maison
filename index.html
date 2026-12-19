@@ -192,6 +192,228 @@
     .print-note strong {
       color: var(--ink);
     }
+
+    /* Easter Egg — Pub cachée (Édition Famille 2.0) */
+    .easter-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.9rem;
+    }
+
+    .easter-trigger {
+      background: transparent;
+      border: 1px dashed transparent;
+      color: var(--muted);
+      opacity: 0.35;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .easter-trigger:hover {
+      opacity: 1;
+      background: var(--soft);
+      border-color: #e7cfa8;
+      color: var(--accent-dark);
+    }
+
+    dialog.easter-modal {
+      width: min(640px, 94vw);
+      padding: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+    }
+
+    dialog.easter-modal::backdrop {
+      background: rgba(31, 36, 33, 0.62);
+      backdrop-filter: blur(4px);
+    }
+
+    .easter-bar {
+      height: 7px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--line) 55%, var(--herb) 100%);
+    }
+
+    .easter-body {
+      padding: 1.45rem 1.65rem 1.55rem;
+    }
+
+    .easter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .easter-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--herb);
+      background: #eaf4ed;
+      border: 1px solid #c2dec9;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .easter-close {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .easter-close:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .easter-body h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.38rem;
+      line-height: 1.2;
+    }
+
+    .easter-lead {
+      margin: 0 0 1rem;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .evo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .evo-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.86rem;
+    }
+
+    .evo-box.future {
+      background: var(--soft);
+      border-color: #e7cfa8;
+      border-left: 4px solid var(--accent);
+    }
+
+    .evo-box strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      color: var(--ink);
+    }
+
+    .preview-panel {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .preview-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .profile-tab {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .profile-tab.active {
+      background: var(--herb);
+      border-color: var(--herb);
+      color: #ffffff;
+    }
+
+    .preview-detail {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .preview-detail strong {
+      color: var(--ink);
+    }
+
+    .easter-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pitch {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.55rem 1.05rem;
+      border-radius: 7px;
+    }
+
+    .btn-pitch:hover {
+      background: var(--accent-dark);
+    }
+
+    .easter-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .evo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .easter-footer,
+      dialog.easter-modal {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -230,15 +452,33 @@
           <p class="card-meta">Prép. 20 min • Cuisson 25 min • 375 °F</p>
         </div>
       </a>
+
+      <a class="card" href="recettes/recette-chili-vegetarien.html">
+        <img src="recettes/chili-vegetarien.jpg" alt="Chili végétarien aux deux haricots, maïs et quinoa" />
+        <div class="card-body">
+          <span class="card-tag">🌱 Végétarien • 1 chaudron • 4 à 6 portions</span>
+          <h3 class="card-title">Chili végétarien aux deux haricots, maïs et quinoa</h3>
+          <p class="card-meta">Prép. 10 min • Cuisson 30 min • Congelable</p>
+        </div>
+      </a>
     </div>
 
-    <h2>Épicerie</h2>
-    <a class="list-card done" href="listes/archives/2026-12-13.html">
+    <h2>Banque d'idées de recettes</h2>
+    <a class="list-card" href="listes/banque-recettes.html">
       <div>
-        <strong>✓ Aucune épicerie en attente</strong>
-        <span>Dernière épicerie archivée (13 déc. 2026) • 49,13 $ liste (~34,85 $ consommés, ~14,28 $ au congélateur)</span>
+        <strong>Idées sauvegardées à essayer plus tard (3)</strong>
+        <span>Gratin de fusilli au bœuf • Poulet mijoté ail &amp; tomates • Gratin de pommes de terre au jambon</span>
       </div>
-      <span class="pill">Voir l'archive →</span>
+      <span class="pill">Voir la banque →</span>
+    </a>
+
+    <h2>Épicerie</h2>
+    <a class="list-card" href="listes/liste-epicerie.html">
+      <div>
+        <strong>Liste active — Coups de cœur Super C (17–23 déc. 2026)</strong>
+        <span>4 articles longue conservation / congelables pour janvier • Total estimé ~15,72 $</span>
+      </div>
+      <span class="pill">Ouvrir la liste →</span>
     </a>
 
     <h2>Préparation &amp; conservation</h2>
@@ -253,6 +493,115 @@
     <div class="print-note">
       <strong>Rappel d'impression :</strong> Les recettes sont optimisées pour le format <strong>Letter Paysage</strong> en <strong>Noir &amp; Blanc</strong>. En mode recto-verso, sélectionnez <strong>« Retourner sur le bord court »</strong>.
     </div>
+
+    <div class="easter-footer">
+      <button type="button" class="easter-trigger" id="easter-trigger" title="Aperçu secret">✨ v1.0</button>
+    </div>
   </div>
+
+  <dialog class="easter-modal" id="easter-modal" aria-labelledby="easter-title">
+    <div class="easter-bar"></div>
+    <div class="easter-body">
+      <div class="easter-top">
+        <div>
+          <span class="easter-pill">🤫 Pub cachée • Aperçu du futur</span>
+          <h3 id="easter-title">Mon Chef Maison 2.0 — Édition Famille</h3>
+        </div>
+        <button type="button" class="easter-close" id="easter-close" aria-label="Fermer">✕</button>
+      </div>
+      <p class="easter-lead">
+        <strong>Pourquoi ce projet ?</strong> J'adorais le concept des boîtes repas (<em>HelloFresh, Chefs Plate, Fresh Prep</em>), mais le coût après les rabais finit toujours par être trop élevé. Mon Chef Maison reprend cette simplicité — fiches illustrées, rabais d'épicerie et zéro casse-tête — à une fraction du prix (~2 à 3 $/portion)!
+      </p>
+
+      <div class="evo-grid">
+        <div class="evo-box">
+          <strong>📒 Aujourd'hui (Option 1 — Carnet léger)</strong>
+          Fiches recettes illustrées et imprimables, comparateur de circulaires (Maxi / Super C / IGA) et liste d'épicerie économique.
+        </div>
+        <div class="evo-box future">
+          <strong>📱 Demain (Option 2 — App familiale)</strong>
+          Chacun son profil, ses allergies, son inventaire (frigo/congélo) et sa liste d'épicerie synchronisée en direct sur téléphone!
+        </div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-label">Tester un aperçu de profil familial :</div>
+        <div class="profile-tabs" role="tablist">
+          <button type="button" class="profile-tab active" data-profile="flex">🌱 Profil Flexitarien</button>
+          <button type="button" class="profile-tab" data-profile="famille">👨‍👩‍👧 Profil Famille</button>
+          <button type="button" class="profile-tab" data-profile="maman">📖 Recettes de famille</button>
+        </div>
+        <div class="preview-detail" id="preview-detail">
+          <strong>Préférences :</strong> Moins de viande, sans agneau, priorité tofu/légumineuses/œufs • <strong>Épiceries :</strong> Super C &amp; Maxi • <strong>Liste :</strong> Coups de cœur longue conservation synchronisés sur cellulaire.
+        </div>
+      </div>
+
+      <div class="easter-actions">
+        <span class="easter-hint">Astuce : 3 clics sur le titre ou taper « chef » ouvre cet aperçu</span>
+        <a class="btn-pitch" href="pitch-noel.html">Voir la présentation complète →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('easter-modal');
+      const trigger = document.getElementById('easter-trigger');
+      const closeBtn = document.getElementById('easter-close');
+      const titleEl = document.querySelector('header h1');
+      const tabs = Array.from(document.querySelectorAll('.profile-tab'));
+      const detail = document.getElementById('preview-detail');
+
+      const profiles = {
+        flex: '<strong>Préférences :</strong> Moins de viande, sans agneau, priorité tofu/légumineuses/œufs • <strong>Épiceries :</strong> Super C &amp; Maxi • <strong>Liste :</strong> Coups de cœur longue conservation synchronisés sur cellulaire.',
+        famille: '<strong>Préférences :</strong> Plats rapides 4 à 6 portions, four &amp; mijoteuse, allergies gérées • <strong>Épiceries :</strong> IGA &amp; Maxi • <strong>Liste :</strong> Partagée en temps réel — si quelqu\'un coche un article, tout le monde le voit.',
+        maman: '<strong>Carnet commun :</strong> Les classiques de la famille (sauce à spaghetti, pâté chinois, soupes) illustrés, sauvegardés pour toujours et imprimables en 1 clic!'
+      };
+
+      function openModal() {
+        if (!modal.open) modal.showModal();
+      }
+
+      trigger.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', () => modal.close());
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+
+      // 3 clics rapides sur "Mon Chef Maison"
+      let clicks = 0;
+      let clickTimer = null;
+      titleEl.addEventListener('click', () => {
+        clicks += 1;
+        clearTimeout(clickTimer);
+        if (clicks >= 3) {
+          clicks = 0;
+          openModal();
+        } else {
+          clickTimer = setTimeout(() => { clicks = 0; }, 1200);
+        }
+      });
+
+      // Mot secret au clavier : "chef" ou "noel"
+      let buffer = '';
+      document.addEventListener('keydown', (e) => {
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          buffer = (buffer + e.key.toLowerCase()).slice(-8);
+          if (buffer.endsWith('chef') || buffer.endsWith('noel')) {
+            buffer = '';
+            openModal();
+          }
+        }
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          detail.innerHTML = profiles[tab.dataset.profile] || '';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

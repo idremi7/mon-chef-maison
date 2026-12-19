@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Chef Maison — Présentation Famille (Noël 2026)</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf9;
+      --ink: #1f2421;
+      --muted: #5c635c;
+      --accent: #b84a27;
+      --accent-dark: #8f3519;
+      --herb: #3b6e4c;
+      --herb-soft: #eaf4ed;
+      --line: #c96a3b;
+      --border: #e4dacb;
+      --soft: #fdf5e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #231f1c;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1.5rem 4.5rem;
+    }
+
+    .slide {
+      display: none;
+      width: min(1140px, 96vw);
+      height: min(650px, calc(100vh - 6rem));
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid var(--border);
+      padding: 2.6rem 3.2rem;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--line) 55%, var(--herb) 100%);
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--herb);
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 2.7vw, 2.3rem);
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: clamp(1rem, 1.45vw, 1.22rem);
+      color: var(--muted);
+      margin: 0;
+      max-width: 680px;
+      line-height: 1.48;
+    }
+
+    /* Slide 1: Cover */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      flex: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.4rem;
+    }
+
+    .badge {
+      background: var(--soft);
+      border: 1px solid #e7cfa8;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .badge.green {
+      background: var(--herb-soft);
+      border-color: #c2dec9;
+      color: var(--herb);
+    }
+
+    .photo-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .photo-mosaic img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+      margin-top: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card.white {
+      background: #ffffff;
+    }
+
+    .card.highlight {
+      background: var(--soft);
+      border-color: #e7cfa8;
+      border-left: 5px solid var(--accent);
+    }
+
+    .card.green-left {
+      background: #ffffff;
+      border-left: 5px solid var(--herb);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-bottom: 0.15rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Slide 3: Demo showcase */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 0.8rem;
+      flex: 1;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .feature-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--herb);
+      border-radius: 0 10px 10px 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.97rem;
+    }
+
+    .feature-list strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.12rem;
+    }
+
+    .feature-list span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .showcase-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .showcase-box img {
+      width: 100%;
+      max-height: 245px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 0.65rem;
+    }
+
+    .stat-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* Slide 4: Family Profiles */
+    .profile-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .profile-card.herb {
+      border-top-color: var(--herb);
+    }
+
+    .profile-card.gold {
+      border-top-color: #c98a2b;
+    }
+
+    .profile-name {
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .ptag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--soft);
+      color: var(--accent-dark);
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid #e7cfa8;
+    }
+
+    /* Slide 6: Questions */
+    .questions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--soft);
+      border: 1.5px solid #e7cfa8;
+      border-radius: 12px;
+      padding: 0.95rem 1.25rem;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .q-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-demo {
+      display: inline-block;
+      background: var(--herb);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-demo:hover {
+      background: #2e573b;
+    }
+
+    /* Slide footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      margin-top: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Bottom controls */
+    .controls {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(31, 36, 33, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--accent);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .counter {
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-width: 54px;
+      text-align: center;
+      color: #f0e8dc;
+    }
+
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+      z-index: 25;
+    }
+
+    @media (max-width: 820px) {
+      .slide {
+        padding: 1.5rem 1.35rem;
+        height: calc(100vh - 5.2rem);
+        overflow-y: auto;
+      }
+      .cover-grid,
+      .demo-layout,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .photo-mosaic img {
+        height: 115px;
+      }
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        height: auto;
+        overflow: visible;
+      }
+      .deck {
+        display: block;
+        height: auto;
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        width: 100%;
+        height: 18.5cm;
+        box-shadow: none;
+        border: 1px solid #cccccc;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 1cm;
+      }
+      .controls,
+      .progress-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 1 : COUVERTURE -->
+    <section class="slide active">
+      <div class="cover-grid">
+        <div>
+          <div class="eyebrow">Idée de projet familial • Noël 2026</div>
+          <h1>Mon Chef Maison</h1>
+          <p class="lead">
+            Et si on avait notre propre petite application familiale pour <strong>partager nos recettes</strong>, <strong>profiter des meilleurs rabais d'épicerie</strong> et <strong>manger mieux pour moins cher</strong> ?
+          </p>
+          <div class="badge-row">
+            <span class="badge">🛒 Circulaires comparées</span>
+            <span class="badge green">🌱 Adapté à chaque profil</span>
+            <span class="badge">🖨️ Fiches imprimables</span>
+          </div>
+        </div>
+        <div class="photo-mosaic">
+          <img src="recettes/poulet-roti.jpg" alt="Pilons de poulet rôtis" />
+          <img src="recettes/soupe-porc-legumes.jpg" alt="Soupe-repas rustique" />
+          <img src="recettes/pate-chinois.jpg" alt="Pâté chinois maison" />
+          <img src="recettes/chili-vegetarien.jpg" alt="Chili végétarien" />
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Mon Chef Maison — Présentation rapide (2 min)</span>
+        <span>Utilisez ← → ou Espace pour avancer • F pour plein écran</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 : LE PROBLÈME / L'ORIGINE -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">L'origine du projet</div>
+        <h2>La simplicité des boîtes repas… sans le prix fou</h2>
+        <p class="lead">
+          Avant de bâtir ça, j'utilisais des boîtes repas comme <strong>HelloFresh, Chefs Plate ou Fresh Prep</strong>. Le concept est génial, mais dès que les rabais d'introduction finissent, ça coûte beaucoup trop cher!
+        </p>
+        <div class="grid-3">
+          <div class="card highlight">
+            <div class="card-icon">📦</div>
+            <h3>Ce qu'on aimait</h3>
+            <p>Des fiches recettes claires, illustrées étape par étape, et zéro casse-tête pour décider quoi manger la semaine.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💸</div>
+            <h3>Le hic après rabais</h3>
+            <p>Souvent <strong>10 $ à 13 $+ par portion</strong> une fois les promos terminées — alors qu'à l'épicerie en spécial, c'est 4 fois moins cher.</p>
+          </div>
+          <div class="card green-left">
+            <div class="card-icon">🏠</div>
+            <h3>L'idée Mon Chef Maison</h3>
+            <p>Garder la même expérience « clé en main », mais branchée sur les <strong>circulaires (Maxi, Super C, IGA)</strong> et notre propre congélateur!</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Mon Chef Maison</span>
+        <span>2 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 : CE QUI EXISTE DÉJÀ -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">Déjà fonctionnel aujourd'hui</div>
+        <h2>Un prototype qui tourne déjà pour vrai</h2>
+        <div class="demo-layout">
+          <ul class="feature-list">
+            <li>
+              <strong>Fiches recettes illustrées &amp; imprimables</strong>
+              <span>Couleurs chaleureuses à l'écran, conversion automatique en noir &amp; blanc recto-verso pour imprimer facilement.</span>
+            </li>
+            <li>
+              <strong>Comparateur de circulaires + coups de cœur</strong>
+              <span>Analyse chaque semaine les rabais Maxi / Super C / IGA et repère les meilleurs prix longue conservation.</span>
+            </li>
+            <li>
+              <strong>Inventaire + liste d'épicerie interactive</strong>
+              <span>Cochez vos articles sur téléphone, suivez ce qui va au congélateur et gardez une banque d'idées à essayer.</span>
+            </li>
+          </ul>
+          <div class="showcase-box">
+            <img src="recettes/soupe-decoupe.jpg" alt="Illustration aquarelle étape de découpe" />
+            <div class="stat-pill">Résultat réel : ~2,20 $ à 2,90 $ / portion</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Mon Chef Maison</span>
+        <span>3 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 : PROFILS FAMILLE -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">L'idée pour la famille</div>
+        <h2>Chacun son profil, une seule banque de recettes</h2>
+        <p class="lead">Chaque foyer ou membre de la famille pourrait avoir son propre espace adapté à ses goûts :</p>
+        <div class="grid-3">
+          <div class="profile-card herb">
+            <div class="profile-name">👤 Profil Flexitarien / Végé</div>
+            <div class="profile-tags">
+              <span class="ptag">Moins de viande</span>
+              <span class="ptag">Sans agneau</span>
+              <span class="ptag">Super C &amp; Maxi</span>
+            </div>
+            <p style="margin:0; font-size:0.93rem; color:var(--muted);">Met de l'avant légumineuses, tofu, œufs, plats économiques congelables et son propre congélateur.</p>
+          </div>
+          <div class="profile-card">
+            <div class="profile-name">👨‍👩‍👧 Profil Famille / Classique</div>
+            <div class="profile-tags">
+              <span class="ptag">4 à 6 portions</span>
+              <span class="ptag">Plats au four</span>
+              <span class="ptag">IGA &amp; Maxi</span>
+            </div>
+            <p style="margin:0; font-size:0.93rem; color:var(--muted);">Recettes rapides de semaine, classiques réconfortants et liste d'épicerie prête sur le cellulaire.</p>
+          </div>
+          <div class="profile-card gold">
+            <div class="profile-name">📖 Carnet partagé</div>
+            <div class="profile-tags">
+              <span class="ptag">Recettes de maman</span>
+              <span class="ptag">Favoris</span>
+              <span class="ptag">Imprimable</span>
+            </div>
+            <p style="margin:0; font-size:0.93rem; color:var(--muted);">Un endroit commun où nos meilleures recettes familiales ne se perdent plus jamais.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Mon Chef Maison</span>
+        <span>4 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 : DEUX NIVEAUX POSSIBLES -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">Deux façons d'y aller</div>
+        <h2>Simple ou complet — selon ce qui vous tente</h2>
+        <div class="grid-2">
+          <div class="card green-left">
+            <div class="card-icon">📒</div>
+            <h3>Option 1 : Carnet familial léger</h3>
+            <p>Un site web simple, gratuit et sans mot de passe :</p>
+            <ul>
+              <li>Accès à toutes nos recettes illustrées et imprimables</li>
+              <li>Filtres par type (végé, rapide, 1 chaudron, congelable)</li>
+              <li>Banque d'idées partagée</li>
+              <li><strong>Prêt très rapidement, zéro entretien</strong></li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <div class="card-icon">📱</div>
+            <h3>Option 2 : Vraie app avec profils</h3>
+            <p>Si plusieurs personnes veulent l'utiliser chaque semaine :</p>
+            <ul>
+              <li>Chacun son profil, ses allergies et ses épiceries</li>
+              <li>Chacun son inventaire (frigo, congélo, garde-manger)</li>
+              <li>Liste d'épicerie synchronisée en direct sur téléphone</li>
+              <li>Suggestions personnalisées selon les rabais du jeudi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Mon Chef Maison</span>
+        <span>5 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 : SONDAGE DE NOËL -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">À vous la parole!</div>
+        <h2>Sondage rapide autour de la table 🎄</h2>
+        <p class="lead">Avant de coder quoi que ce soit de plus gros, je voulais prendre votre pouls :</p>
+        <div class="questions">
+          <div class="q-item">
+            <div class="q-num">1</div>
+            <span>Est-ce que vous aimeriez avoir accès au carnet de recettes (Option 1) ?</span>
+          </div>
+          <div class="q-item">
+            <div class="q-num">2</div>
+            <span>Est-ce que vous utiliseriez votre propre profil avec liste d'épicerie sur cellulaire (Option 2) ?</span>
+          </div>
+          <div class="q-item">
+            <div class="q-num">3</div>
+            <span>Quelle recette de famille devrait absolument y être ajoutée en premier ?</span>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span style="color:var(--muted); font-size:0.95rem;">Envie de voir le prototype actuel en direct ?</span>
+          <a class="btn-demo" href="index.html">Ouvrir Mon Chef Maison →</a>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Joyeux Noël! • Mon Chef Maison</span>
+        <span>6 / 6</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="btn-prev" aria-label="Diapositive précédente">← Préc.</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="ctrl-btn" id="btn-next" aria-label="Diapositive suivante">Suiv. →</button>
+    <button class="ctrl-btn" id="btn-fs" title="Plein écran (F)">⛶ Plein écran</button>
+  </div>
+  <div class="progress-bar" id="progress"></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnFs = document.getElementById('btn-fs');
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === slides.length - 1;
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    btnPrev.addEventListener('click', () => showSlide(current - 1));
+    btnNext.addEventListener('click', () => showSlide(current + 1));
+    btnFs.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Support tactile (swipe sur tablette / téléphone)
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        showSlide(dx < 0 ? current + 1 : current - 1);
+      }
+    }, { passive: true });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

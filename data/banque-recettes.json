@@ -1,0 +1,65 @@
+{
+  "derniere_mise_a_jour": "2026-12-18",
+  "description": "Banque d'idées de recettes économiques et congelables mises de côté pour de prochaines épiceries ou pour être transformées en fiches imprimables dans recettes/.",
+  "idees": [
+    {
+      "id": "gratin-fusilli-boeuf-tomate",
+      "titre": "Gratin de fusilli au bœuf haché, sauce tomate et fromage",
+      "date_ajout": "2026-12-18",
+      "statut": "a_essayer",
+      "portions": "6 portions",
+      "type": "Plat au four",
+      "proteine": "Bœuf haché (ou combo bœuf/porc)",
+      "potentiel_congelation": "Excellent (jusqu'à 3 mois, en plat familial ou en portions individuelles)",
+      "ingredients_base": [
+        "~500 g de bœuf haché mi-maigre (ou combo bœuf/porc)",
+        "450 g de pâtes courtes (fusilli, penne ou rigatoni)",
+        "1 grosse boîte (796 ml) de tomates en dés",
+        "1 petite boîte (156 ml) de pâte de tomates",
+        "~250 g de fromage râpé (mozzarella ou cheddar)",
+        "1 oignon jaune, 2 à 3 gousses d'ail, carottes râpées (optionnel)",
+        "Huile d'olive, herbes italiennes ou origan, sel et poivre"
+      ],
+      "notes": "Idéal pour écouler une moitié (~500 g) de bœuf haché du congélateur et un sac de pâtes du garde-manger. Très économique quand le fromage en bloc est en spécial."
+    },
+    {
+      "id": "poulet-mijote-ail-tomates-pates",
+      "titre": "Poulet mijoté à l'ail, tomates et légumes d'hiver sur pâtes",
+      "date_ajout": "2026-12-18",
+      "statut": "a_essayer",
+      "portions": "5 à 6 portions",
+      "type": "1 chaudron / mijoté",
+      "proteine": "Poitrines de poulet",
+      "potentiel_congelation": "Excellent (jusqu'à 3 mois pour la sauce au poulet et légumes ; cuire les pâtes au service ou congeler en barquettes)",
+      "ingredients_base": [
+        "~500 g de poitrines de poulet désossées sans peau (moitié d'un format club ~1 kg)",
+        "1 grosse boîte (796 ml) de tomates en dés",
+        "1 petite boîte (156 ml) de pâte de tomates",
+        "~500 ml de bouillon de poulet",
+        "Carottes, 1 oignon jaune, ail",
+        "~400 à 450 g de pâtes (fusilli, penne ou spaghetti)",
+        "Huile d'olive, thym, origan, paprika, sel et poivre"
+      ],
+      "notes": "Parfait quand les poitrines de poulet en format club sont en spécial : on cuisine ~500 g et on congèle le reste cru (ou on double la sauce pour remplir le congélateur)."
+    },
+    {
+      "id": "gratin-pommes-de-terre-jambon-fromage",
+      "titre": "Gratin de pommes de terre crémeux au jambon fumé et fromage",
+      "date_ajout": "2026-12-18",
+      "statut": "a_essayer",
+      "portions": "4 à 6 portions",
+      "type": "Plat au four",
+      "proteine": "Jambon fumé",
+      "potentiel_congelation": "Très bon en ingrédients (jambon scellé + fromage râpé se congèlent 2 à 3 mois pour assembler frais) ; gratin cuit congelable jusqu'à 2 mois en portions",
+      "ingredients_base": [
+        "~500 à 550 g de jambon fumé en dés",
+        "~2 lb (5 à 6 moyennes) de pommes de terre Russet ou jaunes",
+        "~200 g de fromage râpé (cheddar ou mozzarella)",
+        "1 oignon jaune, ail",
+        "Sauce béchamel simple : beurre, farine tout usage, lait évaporé et/ou lait 2 %, moutarde jaune",
+        "Thym, sel et poivre"
+      ],
+      "notes": "Excellente façon de profiter des rabais sur le jambon fumé et le fromage en bloc tout en utilisant les pommes de terre et le lait évaporé du garde-manger."
+    }
+  ]
+}

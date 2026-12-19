@@ -23,17 +23,20 @@ Procédure standard pour ajouter une recette économique au carnet `Mon Chef Mai
 2. **Créer la fiche recette `recettes/recette-<slug>.html`**
    - Utiliser **strictement** la feuille de style partagée via `<link rel="stylesheet" href="../styles/recette.css" />` dans `<head>` — ne jamais dupliquer le bloc `<style>` en ligne.
    - Rédiger en **français**, sans prix ni mentions de circulaire sur la fiche recette (la fiche doit rester générique et réutilisable).
+   - **Herbes et épices :** Toujours privilégier les herbes et épices qui donnent le meilleur goût pour le plat (ne pas inclure d'options non recommandées dans la fiche). Si une alternative est proposée d'après `data/inventaire.json`, indiquer explicitement qu'elle est **juste pour dépanner**.
+   - **Source / Inspiration :** Lorsqu'une recette s'inspire d'une source précise (site web, livre, chef ou recette familiale), indiquer discrètement la mention **Source / Inspiration** sur la fiche (ex. dans l'encadré `.tip` ou `.eyebrow`).
    - **Recto (Page 1, `<section class="sheet sheet-recto">`) :**
      - `<header>` avec `.eyebrow`, `<h1>` et `.meta` (Portions, Prép., Cuisson, Four/Total).
      - `.recto-grid` : à gauche la photo `<img class="hero-img" src="<slug>.jpg" ... />` et l'encadré `.tip` (astuce / conservation / congélation) ; à droite la liste d'ingrédients (`<ul class="ingredients">`, éventuellement groupée par `<h3 class="subhead">`) et `.verso-hint`.
    - **Verso (Page 2, `<section class="sheet sheet-verso">`) :**
      - `.verso-header` avec le titre et `.verso-sub`.
-     - `.steps-grid` contenant **exactement 5 `.step-card`** (disposées automatiquement 3 en haut + 2 en bas).
+     - `.steps-grid` contenant **5 ou 6 `.step-card`** (disposées automatiquement 3+2 pour 5 étapes, ou 3+3 pour 6 étapes via `.steps-grid.steps-6`). Toujours inclure une étape explicite de découpe / préparation des légumes au début des étapes.
      - Chaque `.step-card` contient `.step-head` (`.step-num` + `<h3>`), `.step-illus` et `<p class="step-text">`.
 
 3. **Images et illustrations**
    - Photo principale : `recettes/<slug>.jpg` (photographie culinaire appétissante en couleurs ; passée automatiquement en niveaux de gris à l'impression via `styles/recette.css`).
-   - Illustrations d'étapes : `recettes/<slug>-etape-1.jpg` à `<slug>-etape-5.jpg` (gravures à l'encre noir et blanc 1:1 sur fond blanc pur, haut contraste, sans texte ni chiffres).
+   - Illustrations d'étapes : `recettes/<slug>-etape-1.jpg` à `<slug>-etape-6.jpg` (illustrations encre et aquarelle en couleurs chaudes 1:1 sur fond blanc pur, contours nets à haut contraste, sans texte ni chiffres — converties automatiquement en N&B à l'impression via `styles/recette.css`).
+   - *Note (à faire plus tard sur demande)* : régénérer en couleurs (encre + aquarelle) les anciennes illustrations d'étapes N&B des 4 premières recettes (`poulet-roti`, `soupe-porc-legumes` étapes 2–6, `pate-chinois`, `chili-vegetarien`).
    - Si la génération d'images est indisponible ou limitée par un quota, utiliser temporairement des `<svg viewBox="0 0 100 72">` simples en noir et blanc dans `.step-illus` plutôt que de laisser des balises `<img>` cassées.
 
 4. **Mettre à jour `index.html` et `listes/liste-epicerie.html`**

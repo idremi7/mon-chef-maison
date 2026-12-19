@@ -1,6 +1,13 @@
 {
-  "derniere_mise_a_jour": "2026-12-13",
+  "derniere_mise_a_jour": "2026-12-14",
   "succursale": "Maxi Sherbrooke (secteur J1J)",
+  "note_inventaire": "Ménage/tri en cours dans le frigo, le congélateur et le garde-manger : toujours valider avec l'utilisateur que les ingrédients listés en stock sont bien disponibles et encore bons avant de finaliser une recette ou une liste d'épicerie.",
+  "consigne_planification": {
+    "periode_active": "2026-12-17 au 2026-12-31",
+    "expiration": "2027-01-01",
+    "contexte": "Temps des Fêtes de Noël (plusieurs soupers de famille prévus)",
+    "objectif": "Éviter les achats frais périssables pour la semaine immédiate. Cibler uniquement les spéciaux Maxi longue conservation (viandes format club à congeler, conserves, pâtes/grains, fromages à congeler, ingrédients de base) et proposer des idées de repas prêts à congeler ou planifiés pour janvier, en tenant compte de l'inventaire actuel."
+  },
   "congelateur": [
     {
       "item": "Bœuf haché mi-maigre",
@@ -15,6 +22,36 @@
       "date_achat": "2026-12-13",
       "cout_estime": 6.00,
       "note": "Moitié restante d'un paquet d'1 kg (galette plate)"
+    },
+    {
+      "item": "Mélange de légumes surgelés (pois, carottes, maïs, haricots verts)",
+      "quantite": "1 sac",
+      "note": "Panier du congélateur coffre"
+    },
+    {
+      "item": "Bleuets sauvages surgelés (PC)",
+      "quantite": "1 sac",
+      "note": "Panier du congélateur coffre"
+    },
+    {
+      "item": "Morceaux d'avocat surgelés (PC)",
+      "quantite": "1 sac",
+      "note": "Panier du congélateur coffre"
+    },
+    {
+      "item": "Sauce à spaghetti maison (mère) ou soupe aux légumes",
+      "quantite": "2 contenants ronds (couvercles rouges)",
+      "note": "Étiquettes vertes manuscrites — très probablement sauce à spaghetti de sa mère ou soupe aux légumes (à confirmer avant utilisation)"
+    },
+    {
+      "item": "Aliments congelés en sacs sous vide / Ziploc",
+      "quantite": "Plusieurs sacs",
+      "note": "Fond du congélateur coffre — contenu exact à préciser"
+    },
+    {
+      "item": "Plat ou sac surgelé bleu",
+      "quantite": "1 sac/boîte",
+      "note": "Fond du congélateur — étiquette partiellement cachée, à préciser"
     }
   ],
   "frigo": [
@@ -26,28 +63,95 @@
     {
       "item": "Beurre",
       "quantite": "1 brique entamée",
-      "date_achat": "2026-12-13"
+      "date_achat": "2026-12-13",
+      "note": "Porte du frigo"
     },
     {
-      "item": "Margarine Becel",
+      "item": "Margarine Becel Original",
       "quantite": "1 contenant",
       "date_achat": "2026-12-13"
     },
     {
-      "item": "Lait 2 %",
-      "quantite": "1 contenant",
-      "date_achat": "2026-12-13"
+      "item": "Lait 2 % (Natrel)",
+      "quantite": "2 cartons (dont 1 entamé)",
+      "date_achat": "2026-12-13",
+      "note": "1 dans la porte, 1 sur tablette milieu"
+    },
+    {
+      "item": "Crème ou lait (petit carton vert/blanc)",
+      "quantite": "1 petit carton",
+      "note": "Porte du frigo, bas gauche — type à préciser"
+    },
+    {
+      "item": "Viande hachée fraîche en barquette",
+      "quantite": "1 barquette",
+      "note": "Tablette milieu droite — rose pâle, porc ou bœuf/poulet à confirmer"
+    },
+    {
+      "item": "Viande emballée / bacon ou charcuterie",
+      "quantite": "1 paquet",
+      "note": "Tablette haut droite — type à préciser"
+    },
+    {
+      "item": "Pains à hot-dog (ou petits pains)",
+      "quantite": "1 sac (12 pains, entamé)",
+      "note": "Tablette haut gauche"
+    },
+    {
+      "item": "Tranches de fromage fondu (ou cheddar)",
+      "quantite": "1 paquet entamé",
+      "note": "Tiroir de la porte droite"
+    },
+    {
+      "item": "Mayonnaise Hellmann's",
+      "quantite": "1 pot"
+    },
+    {
+      "item": "Sirop d'érable (cruche)",
+      "quantite": "1 cruche entamée"
+    },
+    {
+      "item": "Vinaigrette Kraft",
+      "quantite": "1 bouteille (+ 1 autre vinaigrette derrière)",
+      "note": "Porte du frigo"
+    },
+    {
+      "item": "Jus de citron",
+      "quantite": "1 bouteille",
+      "note": "Porte du frigo"
+    },
+    {
+      "item": "Jus de lime",
+      "quantite": "1 bouteille",
+      "note": "Porte du frigo"
+    },
+    {
+      "item": "Moutarde jaune préparée",
+      "quantite": "1 bouteille",
+      "note": "Tablette haut droite"
+    },
+    {
+      "item": "Condiments variés (cornichons/olives, vinaigre de vin rouge, sauces, confiture)",
+      "quantite": "Plusieurs pots et bouteilles",
+      "note": "Tablette du haut et porte du frigo"
+    },
+    {
+      "item": "Légumes frais (bacs à légumes)",
+      "quantite": "En stock",
+      "note": "Poivron rouge et légumes verts visibles — détail à préciser"
     }
   ],
   "garde_manger": [
     {
       "item": "Pommes de terre Russet",
       "quantite": "Restes sac 10 lb",
-      "date_achat": "2026-12-13"
+      "date_achat": "2026-12-13",
+      "note": "Sac en papier brun, étagère du bas"
     },
     {
       "item": "Oignons jaunes",
-      "quantite": "En stock"
+      "quantite": "1 filet (~6 à 8 oignons)",
+      "note": "Étagère du bas"
     },
     {
       "item": "Ail",
@@ -55,9 +159,120 @@
       "date_achat": "2026-12-13"
     },
     {
-      "item": "Huile d'olive",
+      "item": "Huile d'olive extra vierge",
       "quantite": "1 bouteille",
       "date_achat": "2026-12-13"
+    },
+    {
+      "item": "Huile végétale / canola",
+      "quantite": "1 bouteille"
+    },
+    {
+      "item": "Vinaigre blanc (ou huile en bidon)",
+      "quantite": "1 grand bidon + 1 bouteille entamée",
+      "note": "Étagère 4 — à confirmer"
+    },
+    {
+      "item": "Sirop d'érable pur (réserve)",
+      "quantite": "1 caisse",
+      "note": "Étagère du bas"
+    },
+    {
+      "item": "Tomates italiennes en dés",
+      "quantite": "1 grosse boîte (796 ml)"
+    },
+    {
+      "item": "Tomates en dés Unico",
+      "quantite": "1 grosse boîte (796 ml)"
+    },
+    {
+      "item": "Maïs en crème (Sans nom)",
+      "quantite": "1 boîte"
+    },
+    {
+      "item": "Maïs en grains / croquant (Sans nom)",
+      "quantite": "2 boîtes"
+    },
+    {
+      "item": "Petits pois en conserve (Sans nom)",
+      "quantite": "1 boîte"
+    },
+    {
+      "item": "Haricots rouges Unico",
+      "quantite": "1 boîte (540 ml)"
+    },
+    {
+      "item": "Haricots noirs (Menu Bleu)",
+      "quantite": "1 boîte (540 ml)"
+    },
+    {
+      "item": "Soupe aux tomates Aylmer",
+      "quantite": "6 boîtes"
+    },
+    {
+      "item": "Soupe condensée Campbell's",
+      "quantite": "2 boîtes",
+      "note": "Étiquettes bleues/vertes — saveur exacte à confirmer"
+    },
+    {
+      "item": "Soupe aux pois Habitant",
+      "quantite": "1 grosse boîte (796 ml)"
+    },
+    {
+      "item": "Lait évaporé Carnation",
+      "quantite": "1 boîte"
+    },
+    {
+      "item": "Thon en conserve",
+      "quantite": "1 petite boîte plate jaune",
+      "note": "Étagère 3 — à confirmer"
+    },
+    {
+      "item": "Jus de pomme Oasis",
+      "quantite": "2 briques (960 ml)"
+    },
+    {
+      "item": "Pâtes fusilli (Sans nom)",
+      "quantite": "1 sac (900 g)"
+    },
+    {
+      "item": "Quinoa biologique",
+      "quantite": "1 grand sac (2,04 kg, entamé)"
+    },
+    {
+      "item": "Grains / légumineuses sèches Clic",
+      "quantite": "2 sacs (+ 1 sac transparent dessous)",
+      "note": "Étagère 3 — variétés exactes à préciser (riz, lentilles, orge...)"
+    },
+    {
+      "item": "Chapelure nature Pastene",
+      "quantite": "1 contenant"
+    },
+    {
+      "item": "Farine tout usage Five Roses",
+      "quantite": "1 sac entamé (+ contenants hauts)"
+    },
+    {
+      "item": "Levure alimentaire en flocons (sans OGM)",
+      "quantite": "1 grand sac"
+    },
+    {
+      "item": "Fécule de maïs",
+      "quantite": "1 boîte jaune",
+      "note": "Étagère 2 — à confirmer"
+    },
+    {
+      "item": "Cassonade / sucre",
+      "quantite": "Contenants hermétiques",
+      "note": "Contenants à couvercles rouge et bleu-gris"
+    },
+    {
+      "item": "Céréales Cheerios",
+      "quantite": "1 boîte"
+    },
+    {
+      "item": "Cornets à crème glacée (Sans nom)",
+      "quantite": "1 boîte"
     },
     {
       "item": "Herbes séchées (thym, origan, italien)",
@@ -65,6 +280,10 @@
     },
     {
       "item": "Paprika",
+      "quantite": "En stock"
+    },
+    {
+      "item": "Poudre d'ail",
       "quantite": "En stock"
     },
     {

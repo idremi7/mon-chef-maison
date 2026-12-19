@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banque d'idées de recettes — Mon Chef Maison</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf9;
+      --ink: #1f2421;
+      --muted: #5c635c;
+      --accent: #b84a27;
+      --accent-dark: #8f3519;
+      --herb: #3b6e4c;
+      --line: #c96a3b;
+      --border: #e4dacb;
+      --soft: #fdf5e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.48;
+    }
+
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 0.52rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .btn-back:hover {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+
+    .sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 1.75rem 2rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      border-bottom: 2.5px solid var(--line);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--herb);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .ideas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .idea-card {
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .idea-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+
+    .idea-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      border: 1px solid #e7cfa8;
+    }
+
+    .tag.herb {
+      background: #eef6f0;
+      color: var(--herb);
+      border-color: #c5decb;
+    }
+
+    .idea-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .idea-card h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .idea-section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      margin: 0.65rem 0 0.25rem;
+    }
+
+    .idea-ingredients {
+      margin: 0 0 0.65rem;
+      padding-left: 1.2rem;
+      font-size: 0.93rem;
+      columns: 2;
+      column-gap: 1.5rem;
+    }
+
+    .idea-ingredients li {
+      margin-bottom: 0.2rem;
+      break-inside: avoid;
+    }
+
+    .idea-meta-box {
+      background: var(--soft);
+      border: 1px solid #e7cfa8;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.89rem;
+      color: var(--ink);
+    }
+
+    .idea-meta-box p {
+      margin: 0.2rem 0;
+    }
+
+    .idea-meta-box strong {
+      color: var(--accent-dark);
+    }
+
+    .footer-note {
+      margin-top: 1.4rem;
+      padding-top: 0.85rem;
+      border-top: 1.5px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 1.25rem;
+      }
+      .idea-ingredients {
+        columns: 1;
+      }
+    }
+
+    @page {
+      size: letter;
+      margin: 1cm;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --paper: #ffffff;
+        --ink: #111111;
+        --muted: #4a4a4a;
+        --accent: #111111;
+        --accent-dark: #111111;
+        --herb: #111111;
+        --line: #222222;
+        --border: #cfcfcf;
+        --soft: #f5f5f5;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .idea-card {
+        border: 1.5px solid #222222;
+        border-left: 5px solid #222222;
+      }
+      .tag, .tag.herb {
+        background: #ffffff;
+        color: #111111;
+        border: 1px solid #333333;
+      }
+      .idea-meta-box {
+        background: #f5f5f5;
+        border: 1px solid #333333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn-back" href="../index.html">← Retour au carnet</a>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="eyebrow">Idées sauvegardées • 3 recettes à essayer</div>
+      <h1>Banque d'idées de recettes</h1>
+      <p class="subtitle">
+        Recettes économiques et congelables mises de côté pour de prochaines épiceries. Lorsqu'une idée est choisie, elle peut être transformée en fiche complète imprimable dans le carnet.
+      </p>
+    </header>
+
+    <div class="ideas-list">
+      <article class="idea-card">
+        <div class="idea-top">
+          <div class="idea-tags">
+            <span class="tag herb">Plat au four</span>
+            <span class="tag">6 portions</span>
+            <span class="tag">Bœuf haché</span>
+          </div>
+          <span class="idea-date">Ajoutée le 18 déc. 2026</span>
+        </div>
+        <h2>Gratin de fusilli au bœuf haché, sauce tomate et fromage</h2>
+        <div class="idea-section-label">Ingrédients de base</div>
+        <ul class="idea-ingredients">
+          <li>~500 g de bœuf haché mi-maigre (ou combo bœuf/porc)</li>
+          <li>450 g de pâtes courtes (fusilli, penne ou rigatoni)</li>
+          <li>1 grosse boîte (796 ml) de tomates en dés</li>
+          <li>1 petite boîte (156 ml) de pâte de tomates</li>
+          <li>~250 g de fromage râpé (mozzarella ou cheddar)</li>
+          <li>1 oignon jaune, 2 à 3 gousses d'ail, carottes râpées (opt.)</li>
+          <li>Huile d'olive, herbes italiennes ou origan, sel et poivre</li>
+        </ul>
+        <div class="idea-meta-box">
+          <p><strong>Congélation :</strong> Excellent (jusqu'à 3 mois, en plat familial ou en portions individuelles).</p>
+          <p><strong>Note :</strong> Idéal pour écouler une moitié (~500 g) de bœuf haché du congélateur et un sac de pâtes du garde-manger.</p>
+        </div>
+      </article>
+
+      <article class="idea-card">
+        <div class="idea-top">
+          <div class="idea-tags">
+            <span class="tag herb">1 chaudron / mijoté</span>
+            <span class="tag">5 à 6 portions</span>
+            <span class="tag">Poitrines de poulet</span>
+          </div>
+          <span class="idea-date">Ajoutée le 18 déc. 2026</span>
+        </div>
+        <h2>Poulet mijoté à l'ail, tomates et légumes d'hiver sur pâtes</h2>
+        <div class="idea-section-label">Ingrédients de base</div>
+        <ul class="idea-ingredients">
+          <li>~500 g de poitrines de poulet désossées (½ format club ~1 kg)</li>
+          <li>1 grosse boîte (796 ml) de tomates en dés</li>
+          <li>1 petite boîte (156 ml) de pâte de tomates</li>
+          <li>~500 ml de bouillon de poulet</li>
+          <li>Carottes, 1 oignon jaune, ail</li>
+          <li>~400 à 450 g de pâtes (fusilli, penne ou spaghetti)</li>
+          <li>Huile d'olive, thym, origan, paprika, sel et poivre</li>
+        </ul>
+        <div class="idea-meta-box">
+          <p><strong>Congélation :</strong> Excellent (jusqu'à 3 mois pour la sauce au poulet et légumes ; cuire les pâtes au service ou congeler en barquettes).</p>
+          <p><strong>Note :</strong> Parfait lorsque les poitrines de poulet en format club sont en spécial : on cuisine ~500 g et on congèle le reste cru (ou on double la sauce).</p>
+        </div>
+      </article>
+
+      <article class="idea-card">
+        <div class="idea-top">
+          <div class="idea-tags">
+            <span class="tag herb">Plat au four</span>
+            <span class="tag">4 à 6 portions</span>
+            <span class="tag">Jambon fumé</span>
+          </div>
+          <span class="idea-date">Ajoutée le 18 déc. 2026</span>
+        </div>
+        <h2>Gratin de pommes de terre crémeux au jambon fumé et fromage</h2>
+        <div class="idea-section-label">Ingrédients de base</div>
+        <ul class="idea-ingredients">
+          <li>~500 à 550 g de jambon fumé en dés</li>
+          <li>~2 lb (5 à 6 moyennes) de pommes de terre Russet ou jaunes</li>
+          <li>~200 g de fromage râpé (cheddar ou mozzarella)</li>
+          <li>1 oignon jaune, ail</li>
+          <li>Béchamel simple : beurre, farine, lait évaporé et/ou lait 2 %, moutarde jaune</li>
+          <li>Thym, sel et poivre</li>
+        </ul>
+        <div class="idea-meta-box">
+          <p><strong>Congélation :</strong> Très bon en ingrédients (jambon scellé et fromage râpé congelables 2 à 3 mois pour cuisiner frais) ; gratin cuit congelable jusqu'à 2 mois en portions.</p>
+          <p><strong>Note :</strong> Excellente façon de profiter des rabais sur le jambon fumé et le fromage tout en utilisant les pommes de terre et le lait évaporé du garde-manger.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="footer-note">
+      Source structurée : <code>data/banque-recettes.json</code>. Les fiches complètes prêtes à imprimer (recto-verso paysage avec illustrations) sont générées dans <code>recettes/</code> sur demande.
+    </p>
+  </main>
+</body>
+</html>

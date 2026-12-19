@@ -246,6 +246,11 @@ ul.ingredients li::before {
   grid-column: span 3;
 }
 
+.steps-grid.steps-6 .step-card,
+.steps-grid:has(.step-card:nth-child(6)) .step-card {
+  grid-column: span 2;
+}
+
 .step-head {
   display: flex;
   align-items: center;
@@ -294,7 +299,6 @@ ul.ingredients li::before {
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: grayscale(100%) contrast(1.12);
 }
 
 .step-illus svg {
@@ -390,6 +394,9 @@ ul.ingredients li::before {
   .step-illus {
     border-color: #d4d4d4;
     background: #ffffff;
+  }
+  .step-illus img {
+    filter: grayscale(100%) contrast(1.15);
   }
   .tip,
   .step-illus {
