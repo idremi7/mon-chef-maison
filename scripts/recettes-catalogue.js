@@ -132,6 +132,81 @@
         'recettes/chili-vegetarien-etape-4.jpg',
         'recettes/chili-vegetarien-etape-5.jpg'
       ]
+    },
+    {
+      slug: 'gratin-fusilli-boeuf',
+      titre: 'Gratin de fusilli au bœuf haché, sauce tomate et fromage',
+      titreCourt: 'Gratin de fusilli au bœuf',
+      url: 'recettes/recette-gratin-fusilli-boeuf.html',
+      image: 'recettes/gratin-fusilli-boeuf.svg',
+      alt: 'Illustration du gratin de fusilli au bœuf haché, sauce tomate et fromage',
+      tag: 'Plat au four • 6 portions • Congelable',
+      meta: 'Prép. 15 min • Cuisson 35 min • 375 °F',
+      filtres: ['boeuf', 'congelable'],
+      motsCles: 'gratin fusilli pates boeuf hache sauce tomate fromage mozzarella cheddar four congelable',
+      menuParDefaut: false,
+      ingredientsCles: [
+        { nom: 'Bœuf haché', cles: ['boeuf hache'] },
+        { nom: 'Pâtes courtes', cles: ['pates', 'fusilli', 'penne', 'rigatoni'] },
+        { nom: 'Tomates en dés', cles: ['tomates en des', 'tomates italiennes'] },
+        { nom: 'Pâte de tomates', cles: ['pate de tomates', 'pate de tomate'] },
+        { nom: 'Fromage râpé', cles: ['fromage', 'cheddar', 'mozzarella'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Carottes', cles: ['carotte'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Herbes & huile', cles: ['herbes', 'origan', 'huile'] }
+      ],
+      imagesEtapes: []
+    },
+    {
+      slug: 'poulet-mijote-ail-tomates',
+      titre: "Poulet mijoté à l'ail, tomates et légumes d'hiver sur pâtes",
+      titreCourt: 'Poulet mijoté ail & tomates',
+      url: 'recettes/recette-poulet-mijote-ail-tomates.html',
+      image: 'recettes/poulet-mijote-ail-tomates.svg',
+      alt: "Illustration du poulet mijoté à l'ail, tomates et légumes d'hiver sur pâtes",
+      tag: '1 chaudron • 5 à 6 portions • Congelable',
+      meta: 'Prép. 15 min • Cuisson 30 min • Mijoté',
+      filtres: ['poulet', 'congelable'],
+      motsCles: 'poulet poitrines mijote ail tomates pates carottes cacciatore chaudron congelable',
+      menuParDefaut: false,
+      ingredientsCles: [
+        { nom: 'Poitrines de poulet', cles: ['poitrine de poulet', 'poitrines de poulet', 'haut de cuisse', 'hauts de cuisses', 'poulet entier'] },
+        { nom: 'Pâtes', cles: ['pates', 'fusilli', 'penne', 'spaghetti'] },
+        { nom: 'Tomates en dés', cles: ['tomates en des', 'tomates italiennes'] },
+        { nom: 'Pâte de tomates', cles: ['pate de tomates', 'pate de tomate'] },
+        { nom: 'Bouillon de poulet', cles: ['bouillon'] },
+        { nom: 'Carottes', cles: ['carotte'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Thym, origan & paprika', cles: ['thym', 'origan', 'herbes', 'paprika'] }
+      ],
+      imagesEtapes: []
+    },
+    {
+      slug: 'gratin-pdt-jambon',
+      titre: 'Gratin de pommes de terre crémeux au jambon fumé et fromage',
+      titreCourt: 'Gratin de patates au jambon',
+      url: 'recettes/recette-gratin-pdt-jambon.html',
+      image: 'recettes/gratin-pdt-jambon.svg',
+      alt: 'Illustration du gratin de pommes de terre crémeux au jambon fumé et fromage',
+      tag: 'Plat au four • 4 à 6 portions • Congelable',
+      meta: 'Prép. 20 min • Cuisson 55 min • 375 °F',
+      filtres: ['porc', 'congelable'],
+      motsCles: 'gratin pommes de terre patates jambon fume fromage bechamel lait beurre four congelable',
+      menuParDefaut: false,
+      ingredientsCles: [
+        { nom: 'Jambon fumé', cles: ['jambon'] },
+        { nom: 'Pommes de terre', cles: ['pommes de terre', 'pomme de terre', 'russet'] },
+        { nom: 'Fromage râpé', cles: ['fromage', 'cheddar', 'mozzarella'] },
+        { nom: 'Oignon jaune', cles: ['oignon'] },
+        { nom: 'Ail', cles: ['ail'] },
+        { nom: 'Beurre', cles: ['beurre', 'margarine'] },
+        { nom: 'Farine', cles: ['farine'] },
+        { nom: 'Lait (ou lait évaporé)', cles: ['lait 2', 'lait evapore', 'lait'] },
+        { nom: 'Moutarde', cles: ['moutarde'] }
+      ],
+      imagesEtapes: []
     }
   ];
 

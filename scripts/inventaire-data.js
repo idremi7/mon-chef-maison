@@ -76,6 +76,7 @@
       { item: 'Farine tout usage Five Roses', quantite: '1 sac entamé' },
       { item: 'Levure alimentaire en flocons', quantite: '1 grand sac' },
       { item: 'Fécule de maïs', quantite: '1 boîte' },
+      { item: "Bouillon de poulet en poudre (Loney's)", quantite: '~½ pot (400 g)' },
       { item: 'Herbes séchées (thym, origan, italien)', quantite: 'En stock' },
       { item: 'Paprika', quantite: 'En stock' },
       { item: 'Poudre de chili', quantite: 'En stock' },

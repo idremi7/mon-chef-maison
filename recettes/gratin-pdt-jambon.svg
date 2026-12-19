@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration du gratin de pommes de terre au jambon et fromage">
+  <rect width="640" height="400" fill="#fdf5e8"/>
+  <rect x="18" y="18" width="604" height="364" rx="14" fill="#fffdf9" stroke="#e4dacb" stroke-width="3"/>
+  <!-- Vapeur -->
+  <path d="M255 112 Q245 86 260 66" fill="none" stroke="#c96a3b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M320 102 Q310 76 325 56" fill="none" stroke="#c96a3b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M385 112 Q375 86 390 66" fill="none" stroke="#c96a3b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Plat ovale à gratin -->
+  <ellipse cx="320" cy="242" rx="185" ry="68" fill="#f6f1e7" stroke="#1f2421" stroke-width="5"/>
+  <ellipse cx="320" cy="222" rx="164" ry="52" fill="#f3d28e" stroke="#8f3519" stroke-width="4"/>
+  <!-- Rondelles de pommes de terre & dés de jambon -->
+  <ellipse cx="235" cy="215" rx="28" ry="13" fill="#fff2cc" stroke="#b87c27" stroke-width="2.5"/>
+  <ellipse cx="305" cy="208" rx="30" ry="14" fill="#fff2cc" stroke="#b87c27" stroke-width="2.5"/>
+  <ellipse cx="380" cy="214" rx="28" ry="13" fill="#fff2cc" stroke="#b87c27" stroke-width="2.5"/>
+  <ellipse cx="275" cy="236" rx="28" ry="13" fill="#fff2cc" stroke="#b87c27" stroke-width="2.5"/>
+  <ellipse cx="350" cy="238" rx="30" ry="13" fill="#fff2cc" stroke="#b87c27" stroke-width="2.5"/>
+  <rect x="255" y="218" width="16" height="12" rx="3" fill="#d97b7b" stroke="#8f3519" stroke-width="2"/>
+  <rect x="332" y="216" width="16" height="12" rx="3" fill="#d97b7b" stroke="#8f3519" stroke-width="2"/>
+  <rect x="402" y="224" width="15" height="11" rx="3" fill="#d97b7b" stroke="#8f3519" stroke-width="2"/>
+  <ellipse cx="315" cy="224" rx="11" ry="4.5" transform="rotate(-15 315 224)" fill="#3b6e4c"/>
+  <text x="320" y="352" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="700" fill="#5c635c">Illustration temporaire • Gratin crémeux au four</text>
+</svg>

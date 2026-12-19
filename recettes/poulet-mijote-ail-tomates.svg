@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration du poulet mijoté à l'ail et aux tomates">
+  <rect width="640" height="400" fill="#fdf5e8"/>
+  <rect x="18" y="18" width="604" height="364" rx="14" fill="#fffdf9" stroke="#e4dacb" stroke-width="3"/>
+  <!-- Vapeur -->
+  <path d="M265 112 Q255 86 270 64" fill="none" stroke="#c96a3b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M325 102 Q315 74 330 52" fill="none" stroke="#c96a3b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M385 112 Q375 86 390 64" fill="none" stroke="#c96a3b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cocotte / chaudron -->
+  <path d="M160 190 L132 190 Q120 190 120 202 Q120 214 132 214 L162 214" fill="none" stroke="#1f2421" stroke-width="5" stroke-linecap="round"/>
+  <path d="M480 190 L508 190 Q520 190 520 202 Q520 214 508 214 L478 214" fill="none" stroke="#1f2421" stroke-width="5" stroke-linecap="round"/>
+  <path d="M162 182 L478 182 L462 288 Q458 310 434 310 L206 310 Q182 310 178 288 Z" fill="#b84a27" stroke="#1f2421" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="182" rx="158" ry="26" fill="#d96b43" stroke="#1f2421" stroke-width="4"/>
+  <!-- Morceaux de poulet, tomates et herbes -->
+  <ellipse cx="255" cy="178" rx="34" ry="14" fill="#f2d5a7" stroke="#8f3519" stroke-width="3"/>
+  <ellipse cx="345" cy="176" rx="36" ry="15" fill="#f2d5a7" stroke="#8f3519" stroke-width="3"/>
+  <circle cx="412" cy="180" r="11" fill="#c0392b"/>
+  <circle cx="205" cy="182" r="9" fill="#c0392b"/>
+  <ellipse cx="305" cy="172" rx="14" ry="6" transform="rotate(-18 305 172)" fill="#3b6e4c"/>
+  <ellipse cx="390" cy="172" rx="12" ry="5" transform="rotate(20 390 172)" fill="#3b6e4c"/>
+  <text x="320" y="352" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="700" fill="#5c635c">Illustration temporaire • Mijoté 1 chaudron</text>
+</svg>
