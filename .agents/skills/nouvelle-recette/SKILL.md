@@ -21,7 +21,8 @@ Procédure standard pour ajouter une recette économique au carnet `Mon Chef Mai
    - Lire `listes/liste-epicerie.html` et lister `recettes/`.
 
 2. **Créer la fiche recette `recettes/recette-<slug>.html`**
-   - Utiliser **strictement** la feuille de style partagée via `<link rel="stylesheet" href="../styles/recette.css" />` dans `<head>` — ne jamais dupliquer le bloc `<style>` en ligne.
+   - Utiliser **strictement** la feuille de style partagée via `<link rel="stylesheet" href="../styles/recette.css" />` suivie de `<link rel="stylesheet" href="../styles/app.css" />` dans `<head>` — ne jamais dupliquer le bloc `<style>` en ligne.
+   - Inclure les balises PWA (`viewport-fit=cover`, `theme-color`, `manifest.json`, `apple-touch-icon`) dans `<head>` et les scripts `../scripts/recettes-catalogue.js`, `../scripts/pwa.js` (`data-base="../" data-active="recettes"`) et `../scripts/recette-app.js` avant `</body>` (barre d'app + **Mode cuisine optionnel** sans altérer l'impression N&B).
    - Rédiger en **français**, sans prix ni mentions de circulaire sur la fiche recette (la fiche doit rester générique et réutilisable).
    - **Herbes et épices :** Toujours privilégier les herbes et épices qui donnent le meilleur goût pour le plat (ne pas inclure d'options non recommandées dans la fiche). Si une alternative est proposée d'après `data/inventaire.json`, indiquer explicitement qu'elle est **juste pour dépanner**.
    - **Source / Inspiration :** Lorsqu'une recette s'inspire d'une source précise (site web, livre, chef ou recette familiale), indiquer discrètement la mention **Source / Inspiration** sur la fiche (ex. dans l'encadré `.tip` ou `.eyebrow`).
@@ -39,10 +40,10 @@ Procédure standard pour ajouter une recette économique au carnet `Mon Chef Mai
    - *Note (à faire plus tard sur demande)* : régénérer en couleurs (encre + aquarelle) les anciennes illustrations d'étapes N&B des 4 premières recettes (`poulet-roti`, `soupe-porc-legumes` étapes 2–6, `pate-chinois`, `chili-vegetarien`).
    - Si la génération d'images est indisponible ou limitée par un quota, utiliser temporairement des `<svg viewBox="0 0 100 72">` simples en noir et blanc dans `.step-illus` plutôt que de laisser des balises `<img>` cassées.
 
-4. **Mettre à jour `index.html` et `listes/liste-epicerie.html`**
-   - Ajouter la carte `<a class="card" href="recettes/recette-<slug>.html">` dans `index.html`.
+4. **Mettre à jour `scripts/recettes-catalogue.js`, `index.html` et `listes/liste-epicerie.html`**
+   - Ajouter la nouvelle recette dans `scripts/recettes-catalogue.js` (avec `slug`, `titre`, `url`, `image`, `tag`, `meta`, `filtres`, `motsCles`, `menuParDefaut` et `imagesEtapes`) : cela met automatiquement à jour le carrousel **Menu de la semaine** de `index.html` et la grille filtrable de `recettes.html`.
    - Mettre à jour la carte `Épicerie` dans `index.html` (retirer la classe `.done` si la liste passe d'un état en attente à une liste active, indiquer portions et coût estimé).
-   - Mettre à jour `listes/liste-epicerie.html` : inclure les nouveaux ingrédients, leurs prix (en tenant compte des barquettes ~1 kg pour la viande hachée) et un **lien direct vers chaque produit trouvé sur `superc.ca`, `maxi.ca`, `iga.net` ou `walmart.ca`** (succursales : Super C 3050 Boul. de Portland, Maxi 3025 Boul. de Portland J1L 2Y7, IGA 900 Bd Lionel-Groulx J1L 0H5, Walmart 4050 Bd Josaphat-Rancourt J1L 3C6), les cases à cocher interactives (`localStorage`), le compteur `#progress-badge`, le bouton `#btn-reset` et un lien vers `plan-prep.html`.
+   - Mettre à jour `listes/liste-epicerie.html` : inclure `../styles/app.css`, `../scripts/pwa.js` (`data-base="../" data-active="epicerie"`) et `body data-nav-primary="true"`, les nouveaux ingrédients, leurs prix (en tenant compte des barquettes ~1 kg pour la viande hachée) et un **lien direct vers chaque produit trouvé sur `superc.ca`, `maxi.ca`, `iga.net` ou `walmart.ca`** (succursales : Super C 3050 Boul. de Portland, Maxi 3025 Boul. de Portland J1L 2Y7, IGA 900 Bd Lionel-Groulx J1L 0H5, Walmart 4050 Bd Josaphat-Rancourt J1L 3C6), les cases à cocher interactives (`localStorage`), le compteur `#progress-badge`, le bouton `#btn-reset` et un lien vers `plan-prep.html`.
 
 5. **Vérification finale**
    - Vérifier que `recettes/recette-<slug>.html` référence `../styles/recette.css`, qu'aucun fichier `.jpg` référencé ne manque dans `recettes/`, et que tous les liens relatifs résolvent.

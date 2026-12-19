@@ -1,43 +1,41 @@
 # Plan de l'application « Mon Chef Maison » (façon Chefs Plate)
 
 ## Origine & vision
-Recréer l'expérience simple, visuelle et clé en main des boîtes repas (*HelloFresh, Chefs Plate, Fresh Prep*) — fiches illustrées étape par étape, zéro casse-tête — mais branchée sur les **vrais spéciaux d'épicerie (Maxi, Super C, IGA)** et notre **propre inventaire**, pour cuisiner à **~2 $ à 3 $/portion** au lieu de 10–13 $+.
+Recréer l'expérience simple, visuelle et clé en main des boîtes repas (*HelloFresh, Chefs Plate, Fresh Prep*) — fiches illustrées étape par étape, zéro casse-tête — mais branchée sur les **vrais spéciaux d'épicerie (Maxi Portland, Super C Portland, IGA Lionel-Groulx, Walmart Sherbrooke)** et notre **propre inventaire**, pour cuisiner à **~2 $ à 3 $/portion** au lieu de 10–13 $+.
 
 ---
 
 ## Phases de construction (Site statique / PWA — 0 $ sur GitHub Pages)
 
-### Phase 1 — Fondation PWA & barre d'app 4 onglets
-- Créer `manifest.json` et une icône dédiée **Mon Chef Maison** (installable sur l'écran d'accueil téléphone/tablette).
-- Ajouter un service worker léger (`sw.js`) pour la consultation **hors-ligne** (fiches recettes, liste d'épicerie, inventaire).
-- Créer `styles/app.css` intégrant une barre de navigation mobile **4 onglets** (*Recettes • Épicerie • Inventaire • Prep*), totalement masquée dans `@media print`.
+### Phase 1 — Fondation PWA & navigation adaptative 4 onglets *(Réalisée — 19 déc. 2026)*
+- `manifest.json` (chemins relatifs `./` compatibles GitHub Pages) et icônes PWA dédiées (`assets/icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`).
+- Service worker léger (`sw.js`) : App Shell pré-caché, HTML *network-first* (timeout 2,5 s), CSS/JS *stale-while-revalidate*, images `.jpg` en cache runtime (*cache-first*) + préchargement complet optionnel ; exclusion explicite de `data/circulaires/*`.
+- `styles/app.css` & `scripts/pwa.js` : barre mobile fixe en bas (`< 860 px`, icônes SVG monochromes, `safe-area-inset`) et barre supérieure collante sur bureau (`≥ 860 px`) à **4 onglets** (*Accueil • Recettes • Épicerie • Prep*), totalement masquée dans `@media print`.
 
-### Phase 2 — Page « Mon inventaire » dynamique (`listes/inventaire.html`)
-- Lecture automatique de `data/inventaire.json` par section (**Congélateur • Frigo • Garde-manger**).
-- Champ de recherche rapide et filtres par emplacement.
-- Affichage clair des consignes et alertes actives (ex. `consigne_planification` des Fêtes, note de ménage/vérification du stock).
+### Phase 2 — Accueil « Menu de la semaine » en carrousel + Catalogue filtrable *(Réalisée — 19 déc. 2026)*
+- Catalogue centralisé compatible `file://` (`scripts/recettes-catalogue.js`).
+- **Accueil (`index.html`) :** carrousel « Menu de la semaine » façon HelloFresh avec compteur *X / Y cuisinées*, suivi local *Cuisinée ✓*, état vide avec *Reprendre la semaine passée* et synchronisation `bfcache`.
+- **Catalogue (`recettes.html`) :** toutes les recettes en grille verticale + filtres 1 clic (**Tout • 🌱 Végétarien • Poulet • Porc • Bœuf • Congelable**), recherche normalisée (accents & `œ→oe`) et bouton `+ Menu semaine` / `✓ Au menu`.
+- Conservation de la **Banque d'idées** (`listes/banque-recettes.html`) et de la **pub cachée (Easter Egg)** vers `pitch-noel.html`.
 
-### Phase 3 — Accueil « Menu de la semaine » + filtres (`index.html`)
-- Filtres en 1 clic sur la grille de recettes : **Tout • 🌱 Végétarien • Poulet • Porc • Bœuf • Congelable**.
-- Badges visuels clairs sur les cartes recettes.
-- Suivi local du menu (**À cuisiner / Cuisiné ✓**) sauvegardé dans `localStorage`.
-- Conserver l'accès à la **Banque d'idées de recettes** (`listes/banque-recettes.html`) et à la **pub cachée (Easter Egg)** vers `pitch-noel.html`.
+### Phase 3 — Mode cuisine étape par étape *en option* (`scripts/recette-app.js`) *(Réalisée — 19 déc. 2026)*
+- **Par défaut :** chaque fiche dans `recettes/` s'ouvre en **fiche classique illustrée façon HelloFresh sans chrono**, avec ingrédients cochables à l'écran (cases `☐` vierges à l'impression).
+- **En option (`👨‍🍳 Mode cuisine`) :** vue plein écran `<dialog>` natif (`100dvh`, portrait & paysage), une étape en grand à la fois, tiroir rapide *Ingrédients*, bouton `✓ Terminé — Marquer cuisinée` et maintien d'écran actif (*Screen Wake Lock API*), sans chronomètre.
+- Totalement invisible dans `@media print` pour garder intacte l'impression N&B Letter paysage recto-verso.
 
-### Phase 4 — Mode « Cuisine étape par étape » (`scripts/recette-app.js`)
-- Ajouté sur toutes les fiches dans `recettes/` (et **totalement invisible** dans `@media print` pour garder l'impression N&B intacte).
-- Boutons **`👨‍🍳 Mode cuisine`** et **`← Retour au carnet`**.
-- Affichage d'une étape en grand à la fois avec son illustration.
-- **Minuteurs cliquables intégrés** détectant les durées dans les étapes, avec bip sonore (*Web Audio API*).
-- Cases d'ingrédients cochables en direct et maintien de l'écran allumé (*Screen Wake Lock API*).
+### Phase 4 *(Reportée — prochaine étape dédiée)* — Vrai gestionnaire d'inventaire & scan de code-barres (`listes/inventaire.html`)
+- Ajout du **5e onglet** (*Inventaire / Stock*) dans la barre de navigation.
+- Gestion complète par zone (**Congélateur • Frigo • Garde-manger**) : boutons `+ / −`, déplacement *Congélateur → Frigo*, alertes de fraîcheur et pont avec la liste d'épicerie.
+- **Scan de code-barres caméra** (`html5-qrcode` / `@zxing/browser` + API gratuite *Open Food Facts* pour les produits québécois) + saisie manuelle rapide pour les viandes/plats maison.
+- En Palier 1 statique : persistance `localStorage` + export `inventaire.json` ; en Palier 2 cloud : synchro temps réel Supabase.
 
 ### Phase 5 — Règles, visuels & automatisation
-- **Déjà en place (18 déc. 2026) :**
-  - Profil **flexitarien** (au moins 2 idées végétariennes/flexitariennes sur 3, **sans agneau**) dans `README.md`, `AGENTS.md` et le **Planificateur hebdomadaire Maxi & Super C**.
-  - Comparateur hebdomadaire **Maxi vs Super C** + section **Coups de cœur économiques / réserves** + intégration de `data/banque-recettes.json`.
-  - Étape dédiée à la **découpe des légumes** obligatoire (grille 3+3 jusqu'à 6 étapes dans `styles/recette.css`).
+- **Déjà en place (18–19 déc. 2026) :**
+  - Profil **flexitarien** (au moins 2 idées végétariennes/flexitariennes sur 3, **sans agneau**) dans `README.md`, `AGENTS.md` et le planificateur.
+  - 4 succursales exactes enregistrées (**Super C Portland #26127**, **Maxi Portland**, **IGA Lionel-Groulx**, **Walmart Sherbrooke**) + mode hybride `data/circulaires/` (PDF prioritaires si présents, sinon recherche web avec format exact et liens produits directs).
+  - Étape dédiée à la **découpe des légumes** obligatoire (grille 3+3 jusqu'à 6 étapes dans `styles/recette.css`) et conventions PWA intégrées dans `.agents/skills/nouvelle-recette/SKILL.md`.
   - Nouveau style d'illustrations d'étapes **encre et aquarelle en couleurs** sur fond blanc (converti en N&B à l'impression, prototype validé sur `recettes/soupe-decoupe.jpg`).
-- **À compléter dans la conversation dédiée :**
-  - Intégrer les conventions App (`styles/app.css`, `scripts/recette-app.js`, attributs de filtres) dans `.agents/skills/nouvelle-recette/SKILL.md` pour toutes les futures fiches.
+- **À compléter plus tard :**
   - *(Quand le quota le permet)* Régénérer en couleurs (encre + aquarelle) les anciennes illustrations d'étapes encore en N&B des 4 premières recettes.
 
 ---

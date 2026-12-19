@@ -1,0 +1,936 @@
+/* Mon Chef Maison — Styles App / PWA (navigation adaptative, filtres, Mode cuisine optionnel & protection impression) */
+
+:root {
+  --bg: #f6f1e7;
+  --paper: #fffdf9;
+  --card: var(--paper);
+  --ink: #1f2421;
+  --muted: #5c635c;
+  --accent: #b84a27;
+  --accent-dark: #8f3519;
+  --herb: #3b6e4c;
+  --herb-soft: #eef6f0;
+  --herb-border: #c5decb;
+  --line: #c96a3b;
+  --border: #e4dacb;
+  --soft: #fdf5e8;
+}
+
+/* Focus clavier unifié WCAG */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Prévention du scroll sous <dialog> modal (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* =========================================================
+   NAVIGATION ADAPTATIVE (Mobile : bas fixe | Bureau : haut collant)
+   ========================================================= */
+.app-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 900;
+  background: rgba(255, 253, 249, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1.5px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(31, 36, 33, 0.07);
+  padding: 0.35rem max(0.5rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+}
+
+.app-nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app-brand {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.app-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.app-nav-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  min-height: 50px;
+  padding: 0.3rem 0.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app-nav-link svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.app-nav-link:hover {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app-nav-link[aria-current="page"] {
+  color: var(--accent-dark);
+  background: var(--soft);
+  font-weight: 700;
+}
+
+.app-nav-badge {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 20px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.app-nav-badge[hidden] {
+  display: none;
+}
+
+body.has-app-nav {
+  padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
+}
+
+/* Masquer les liens Retour doublons sur mobile pour les onglets principaux */
+@media (max-width: 859px) {
+  body[data-nav-primary="true"] .toolbar .btn-link[href*="index.html"],
+  body[data-nav-primary="true"] .toolbar .btn-back[href*="index.html"],
+  body[data-nav-primary="true"] .toolbar .btn-link[href*="plan-prep.html"],
+  body[data-nav-primary="true"] .top-bar .btn-back[href*="index.html"] {
+    display: none;
+  }
+}
+
+/* Bureau : barre supérieure collante alignée */
+@media (min-width: 860px) {
+  .app-nav {
+    position: sticky;
+    inset: 0 0 auto 0;
+    border-top: none;
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 3px 12px rgba(31, 36, 33, 0.05);
+    padding: 0.55rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  body.has-app-nav {
+    padding-top: 0;
+    padding-bottom: 3rem;
+  }
+
+  .app-brand {
+    display: inline-flex;
+  }
+
+  .app-nav-list {
+    display: flex;
+    width: auto;
+    gap: 0.45rem;
+  }
+
+  .app-nav-link {
+    flex-direction: row;
+    min-height: 38px;
+    padding: 0.42rem 0.85rem;
+    font-size: 0.88rem;
+    gap: 0.42rem;
+  }
+
+  .app-nav-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .app-nav-badge {
+    position: static;
+    margin-left: 0.15rem;
+  }
+}
+
+/* =========================================================
+   CARTES SÉMANTIQUES, ACTIONS & FILTRES (Accueil & Catalogue)
+   ========================================================= */
+article.card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  transition: transform 0.12s ease, border-color 0.12s ease, opacity 0.18s ease;
+}
+
+article.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line);
+}
+
+article.card.is-cooked {
+  border-color: var(--herb-border);
+}
+
+article.card.is-cooked .card-media img {
+  opacity: 0.72;
+  filter: saturate(0.65);
+}
+
+.card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.card-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.cooked-pill {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--herb);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem 0.8rem;
+  border-top: 1px dashed var(--border);
+  background: rgba(253, 245, 232, 0.45);
+}
+
+.card-action-btn {
+  flex: 1;
+  min-height: 40px;
+  padding: 0.42rem 0.7rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  touch-action: manipulation;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.card-action-btn:hover {
+  background: var(--soft);
+  border-color: var(--line);
+}
+
+.card-action-btn[aria-pressed="true"] {
+  background: var(--herb-soft);
+  border-color: var(--herb);
+  color: var(--herb);
+}
+
+.card-action-btn.is-remove {
+  flex: 0 0 auto;
+  min-width: 40px;
+  padding: 0.42rem 0.55rem;
+  color: var(--muted);
+}
+
+.card-action-btn.is-remove:hover {
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+
+/* État vide chaleureux */
+.empty-state {
+  background: var(--soft);
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  padding: 1.65rem 1.4rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+.empty-state p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btn-app-primary,
+.btn-app-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn-app-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--accent);
+}
+
+.btn-app-primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn-app-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+}
+
+.btn-app-secondary:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+/* Barre d'outils des fiches recettes (retour + Mode cuisine optionnel) */
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.btn-back-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  padding: 0.52rem 0.9rem;
+  min-height: 42px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-back-app:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.btn-cook-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--herb);
+  color: #ffffff;
+  border: 2px solid var(--herb);
+  padding: 0.55rem 1.1rem;
+  min-height: 42px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn-cook-mode:hover {
+  background: #2f5a3e;
+  border-color: #2f5a3e;
+}
+
+/* Ingrédients cochables à l'écran uniquement (jamais à l'impression) */
+@media screen {
+  ul.ingredients li.ing-interactive {
+    padding: 0;
+  }
+  ul.ingredients li.ing-interactive::before {
+    content: none;
+  }
+  .ing-toggle {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0.42rem 0.25rem;
+    min-height: 38px;
+    font: inherit;
+    color: inherit;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .ing-toggle:hover {
+    background: rgba(253, 245, 232, 0.7);
+  }
+  .ing-box {
+    color: var(--herb);
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 1.1rem;
+    text-align: center;
+  }
+  .ing-toggle[aria-pressed="true"] .ing-label {
+    text-decoration: line-through;
+    opacity: 0.55;
+  }
+  .ing-toggle[aria-pressed="true"] .ing-box {
+    font-weight: 800;
+  }
+}
+
+/* =========================================================
+   MODE CUISINE PLEIN ÉCRAN (<dialog class="cook-dialog">)
+   ========================================================= */
+dialog.cook-dialog {
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+dialog.cook-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.cook-dialog::backdrop {
+  background: rgba(31, 36, 33, 0.78);
+}
+
+.cook-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: max(0.7rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.7rem max(1rem, env(safe-area-inset-left));
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.cook-header-info {
+  min-width: 0;
+}
+
+.cook-step-counter {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--herb);
+}
+
+.cook-recipe-title {
+  margin: 0.1rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cook-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.cook-icon-btn {
+  min-height: 40px;
+  padding: 0.38rem 0.72rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cook-icon-btn:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.cook-icon-btn[aria-expanded="true"],
+.cook-icon-btn[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.cook-progress-track {
+  height: 4px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.cook-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.cook-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cook-stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-content: start;
+}
+
+.cook-media {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 40dvh;
+  overflow: hidden;
+}
+
+.cook-media img {
+  max-width: 100%;
+  max-height: 36dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cook-content {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+.cook-step-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cook-step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cook-step-text {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* Tiroir rapide Ingrédients dans Mode cuisine */
+.cook-ingredients-drawer {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--herb);
+  border-radius: 8px;
+  padding: 0.9rem 1.05rem;
+}
+
+.cook-ingredients-drawer[hidden] {
+  display: none;
+}
+
+.cook-ingredients-drawer h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--herb);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25rem;
+}
+
+.cook-ingredients-drawer h3 {
+  margin: 0.65rem 0 0.25rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.cook-ingredients-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cook-ingredients-list li {
+  border-bottom: 1px dashed var(--border);
+}
+
+.cook-wake-note {
+  font-size: 0.78rem;
+  color: var(--herb);
+  font-weight: 600;
+  text-align: center;
+}
+
+.cook-wake-note[hidden] {
+  display: none;
+}
+
+.cook-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem max(1rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: var(--paper);
+  border-top: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.cook-nav-btn {
+  flex: 1;
+  max-width: 460px;
+  min-height: 52px;
+  padding: 0.7rem 1rem;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 2px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.cook-nav-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.cook-nav-btn.finish {
+  background: var(--herb);
+  border-color: var(--herb);
+  color: #ffffff;
+}
+
+.cook-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Mode cuisine en paysage (tablette / téléphone sur support) */
+@media (min-width: 760px) and (orientation: landscape), (min-width: 900px) {
+  .cook-stage {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    align-content: center;
+  }
+  .cook-media {
+    max-height: 62dvh;
+  }
+  .cook-media img {
+    max-height: 56dvh;
+  }
+}
+
+/* =========================================================
+   DIALOGUE DE CONFIRMATION NATIF & TOAST
+   ========================================================= */
+dialog.confirm-dialog {
+  width: min(420px, 92vw);
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+dialog.confirm-dialog::backdrop {
+  background: rgba(31, 36, 33, 0.55);
+}
+
+.confirm-body {
+  padding: 1.3rem 1.4rem;
+}
+
+.confirm-body h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  color: var(--ink);
+  border: none;
+  padding: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.confirm-body p {
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(4.8rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 950;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: calc(100vw - 2rem);
+}
+
+.app-toast[hidden] {
+  display: none;
+}
+
+.app-toast a {
+  color: #ffd5a8;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+@media (min-width: 860px) {
+  .app-toast {
+    bottom: 1.5rem;
+  }
+}
+
+/* =========================================================
+   MOBILE ÉTROIT & ZONES TACTILES COARSE
+   ========================================================= */
+@media (max-width: 600px) {
+  .toolbar-note {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .sheet {
+    padding: 1rem;
+  }
+  .hero-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 240px;
+  }
+}
+
+@media (pointer: coarse) {
+  .carousel-btn,
+  .easter-close {
+    width: 44px;
+    height: 44px;
+  }
+  .carousel-markers button {
+    width: 44px;
+    height: 44px;
+  }
+  ul.shop-list li .item-row {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   PROTECTION IMPRESSION N&B STRICTE
+   ========================================================= */
+@media print {
+  .app-nav,
+  .app-only,
+  .cook-dialog,
+  .confirm-dialog,
+  .app-toast,
+  .filter-bar,
+  .card-actions,
+  .toolbar,
+  .top-bar {
+    display: none !important;
+  }
+
+  body,
+  body.has-app-nav {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+}

@@ -2,8 +2,15 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b84a27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Mon Chef Maison" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/icon-180.png" />
   <title>Mon Chef Maison — Carnet de recettes &amp; épicerie</title>
+  <link rel="stylesheet" href="./styles/app.css" />
   <style>
     :root {
       --bg: #f6f1e7;
@@ -77,9 +84,77 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
+      flex-wrap: wrap;
       margin: 0 0 0.9rem;
       border-bottom: 1.5px solid var(--border);
-      padding-bottom: 0.35rem;
+      padding-bottom: 0.45rem;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--herb-soft);
+      color: var(--herb);
+      border: 1px solid var(--herb-border);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-pill[hidden] {
+      display: none;
+    }
+
+    .section-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-subtle-reset {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.35rem;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .btn-subtle-reset:hover {
+      color: var(--accent-dark);
+    }
+
+    .btn-subtle-reset[hidden] {
+      display: none;
+    }
+
+    .carousel-controls[hidden],
+    .carousel-markers[hidden] {
+      display: none;
     }
 
     .section-head h2 {
@@ -556,63 +631,35 @@
       <p class="subtitle">Recettes faciles imprimables en noir &amp; blanc (recto-verso paysage) et listes d'épicerie optimisées.</p>
     </header>
 
-    <section class="carousel" aria-roledescription="carousel" aria-label="Recettes du carnet">
+    <section class="carousel" aria-roledescription="carousel" aria-label="Menu de la semaine">
       <div class="section-head">
-        <h2>Recettes</h2>
-        <div class="carousel-controls">
-          <button type="button" class="carousel-btn" data-direction="previous" aria-label="Recette précédente">‹</button>
-          <button type="button" class="carousel-btn" data-direction="next" aria-label="Recette suivante">›</button>
+        <div class="section-head-left">
+          <h2>Menu de la semaine</h2>
+          <span class="progress-pill" id="menu-progress-pill" hidden>0 / 4 cuisinées</span>
+          <button type="button" class="btn-subtle-reset" id="btn-new-week" hidden>Nouvelle semaine</button>
+        </div>
+        <div class="section-head-right">
+          <a class="section-link" href="./recettes.html">Toutes les recettes →</a>
+          <div class="carousel-controls" id="carousel-controls">
+            <button type="button" class="carousel-btn" data-direction="previous" aria-label="Recette précédente">‹</button>
+            <button type="button" class="carousel-btn" data-direction="next" aria-label="Recette suivante">›</button>
+          </div>
         </div>
       </div>
 
-      <div class="carousel-track" tabindex="0" role="group" aria-label="Liste des recettes">
-        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 4" data-marker-name="Aller à la recette 1 : Pilons de poulet rôtis">
-          <a class="card" href="recettes/recette-poulet-roti.html">
-            <img src="recettes/poulet-roti.jpg" alt="Pilons de poulet rôtis à l'ail et légumes" />
-            <div class="card-body">
-              <span class="card-tag">1 plaque • 4 portions</span>
-              <h3 class="card-title">Pilons de poulet rôtis à l'ail et légumes</h3>
-              <p class="card-meta">Prép. 10 min • Cuisson 40–45 min • 400 °F</p>
-            </div>
-          </a>
-        </div>
+      <div class="carousel-track" id="menu-carousel-track" tabindex="0" role="group" aria-label="Recettes au menu de la semaine"></div>
 
-        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 4" data-marker-name="Aller à la recette 2 : Soupe-repas rustique au porc">
-          <a class="card" href="recettes/recette-soupe-porc-legumes.html">
-            <img src="recettes/soupe-porc-legumes.jpg" alt="Soupe-repas rustique au porc haché et légumes" />
-            <div class="card-body">
-              <span class="card-tag">1 chaudron • 4 à 6 portions</span>
-              <h3 class="card-title">Soupe-repas rustique au porc haché et légumes</h3>
-              <p class="card-meta">Prép. 10 min • Cuisson 25 min • Étapes illustrées</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 4" data-marker-name="Aller à la recette 3 : Pâté chinois maison">
-          <a class="card" href="recettes/recette-pate-chinois.html">
-            <img src="recettes/pate-chinois.jpg" alt="Pâté chinois maison (version rustique aux légumes)" />
-            <div class="card-body">
-              <span class="card-tag">Plat au four • 4 à 6 portions</span>
-              <h3 class="card-title">Pâté chinois maison (version rustique aux légumes)</h3>
-              <p class="card-meta">Prép. 20 min • Cuisson 25 min • 375 °F</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 sur 4" data-marker-name="Aller à la recette 4 : Chili végétarien">
-          <a class="card" href="recettes/recette-chili-vegetarien.html">
-            <img src="recettes/chili-vegetarien.jpg" alt="Chili végétarien aux deux haricots, maïs et quinoa" />
-            <div class="card-body">
-              <span class="card-tag">🌱 Végétarien • 1 chaudron • 4 à 6 portions</span>
-              <h3 class="card-title">Chili végétarien aux deux haricots, maïs et quinoa</h3>
-              <p class="card-meta">Prép. 10 min • Cuisson 30 min • Congelable</p>
-            </div>
-          </a>
+      <div class="empty-state" id="menu-empty" hidden>
+        <h3>Votre menu de la semaine est vide</h3>
+        <p>Choisissez vos recettes dans le catalogue complet ou reprenez la sélection de la semaine passée.</p>
+        <div class="empty-actions">
+          <a class="btn-app-primary" href="./recettes.html">Choisir des recettes →</a>
+          <button type="button" class="btn-app-secondary" id="btn-restore-week">Reprendre la semaine passée</button>
         </div>
       </div>
 
       <p class="visually-hidden" role="status" aria-live="polite"></p>
-      <nav class="carousel-markers" aria-label="Choisir une recette"></nav>
+      <nav class="carousel-markers" id="carousel-markers" aria-label="Choisir une recette"></nav>
     </section>
 
     <h2>Banque d'idées de recettes</h2>
@@ -679,9 +726,9 @@
       <div class="preview-panel">
         <div class="preview-label">Tester un aperçu de profil familial :</div>
         <div class="profile-tabs" role="tablist">
-          <button type="button" class="profile-tab active" data-profile="flex">🌱 Profil Flexitarien</button>
-          <button type="button" class="profile-tab" data-profile="famille">👨‍👩‍👧 Profil Famille</button>
-          <button type="button" class="profile-tab" data-profile="maman">📖 Recettes de famille</button>
+          <button type="button" class="profile-tab active" role="tab" aria-selected="true" data-profile="flex">🌱 Profil Flexitarien</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="famille">👨‍👩‍👧 Profil Famille</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="maman">📖 Recettes de famille</button>
         </div>
         <div class="preview-detail" id="preview-detail">
           <strong>Préférences :</strong> Moins de viande, sans agneau, priorité tofu/légumineuses/œufs • <strong>Épiceries :</strong> Super C &amp; Maxi • <strong>Liste :</strong> Coups de cœur longue conservation synchronisés sur cellulaire.
@@ -695,6 +742,8 @@
     </div>
   </dialog>
 
+  <script src="./scripts/recettes-catalogue.js"></script>
+  <script src="./scripts/pwa.js" data-base="./" data-active="accueil"></script>
   <script>
     (function () {
       const modal = document.getElementById('easter-modal');
@@ -748,23 +797,33 @@
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          tabs.forEach((t) => t.classList.remove('active'));
-          tab.classList.add('active');
+          tabs.forEach((t) => {
+            const isActive = t === tab;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
           detail.innerHTML = profiles[tab.dataset.profile] || '';
         });
       });
 
-      // Carrousel de recettes (scroll-snap natif + contrôles accessibles)
+      // Carrousel dynamique « Menu de la semaine » (synchronisé avec recettes.html & bfcache)
+      const cat = window.MCM_CATALOGUE;
       const carousel = document.querySelector('.carousel');
-      if (carousel) {
-        const track = carousel.querySelector('.carousel-track');
-        const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+      if (carousel && cat) {
+        const track = document.getElementById('menu-carousel-track');
+        const emptyEl = document.getElementById('menu-empty');
+        const restoreBtn = document.getElementById('btn-restore-week');
+        const controlsWrap = document.getElementById('carousel-controls');
         const prevBtn = carousel.querySelector('[data-direction="previous"]');
         const nextBtn = carousel.querySelector('[data-direction="next"]');
-        const markersNav = carousel.querySelector('.carousel-markers');
+        const markersNav = document.getElementById('carousel-markers');
         const statusEl = carousel.querySelector('[role="status"]');
+        const progressPill = document.getElementById('menu-progress-pill');
+        const newWeekBtn = document.getElementById('btn-new-week');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+        let slides = [];
+        let markers = [];
         let settledIndex = 0;
         let activeMarkerIndex = 0;
         let pendingTarget = null;
@@ -772,17 +831,8 @@
         let rafPending = false;
         let scrollFallbackTimer = null;
 
-        const markers = slides.map((slide, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('aria-label', slide.dataset.markerName || `Recette ${idx + 1}`);
-          if (idx === 0) btn.setAttribute('aria-current', 'true');
-          btn.addEventListener('click', () => scrollToSlide(idx));
-          markersNav.appendChild(btn);
-          return btn;
-        });
-
         function nearestIndex() {
+          if (slides.length === 0) return 0;
           const trackRect = track.getBoundingClientRect();
           const trackCenter = trackRect.left + trackRect.width / 2;
           let best = 0;
@@ -799,7 +849,6 @@
         }
 
         function setActiveMarker(idx) {
-          if (idx === activeMarkerIndex) return;
           activeMarkerIndex = idx;
           markers.forEach((m, i) => {
             if (i === idx) m.setAttribute('aria-current', 'true');
@@ -807,7 +856,12 @@
           });
         }
 
-        function syncButtons(idx) {
+        function syncCarouselVisibility(idx) {
+          const hasOverflow = slides.length > 1 && track.scrollWidth > track.clientWidth + 4;
+          controlsWrap.hidden = !hasOverflow;
+          markersNav.hidden = !hasOverflow;
+          if (!hasOverflow) return;
+
           const atStart = idx <= 0 && track.scrollLeft <= 2;
           const atEnd = idx >= slides.length - 1 && (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
           if (atStart && document.activeElement === prevBtn) nextBtn.focus();
@@ -817,6 +871,7 @@
         }
 
         function scrollToSlide(idx) {
+          if (slides.length === 0) return;
           const targetIdx = Math.max(0, Math.min(slides.length - 1, idx));
           const slide = slides[targetIdx];
           const trackRect = track.getBoundingClientRect();
@@ -832,6 +887,7 @@
         }
 
         function onSettled(announce) {
+          if (slides.length === 0) return;
           if (pendingTarget !== null && pendingStartLeft !== null && Math.abs(track.scrollLeft - pendingStartLeft) < 1 && pendingTarget !== nearestIndex()) {
             return;
           }
@@ -839,7 +895,7 @@
           pendingTarget = null;
           pendingStartLeft = null;
           setActiveMarker(idx);
-          syncButtons(idx);
+          syncCarouselVisibility(idx);
           if (announce && idx !== settledIndex) {
             settledIndex = idx;
             statusEl.textContent = `Recette ${idx + 1} sur ${slides.length}`;
@@ -848,14 +904,124 @@
           }
         }
 
+        function renderMenuCarousel() {
+          const slugs = cat.getMenuSlugs();
+          const cookedMap = cat.getCookedMap();
+          const items = slugs.map((s) => cat.getBySlug(s)).filter(Boolean);
+
+          track.innerHTML = '';
+          markersNav.innerHTML = '';
+          slides = [];
+          markers = [];
+
+          const isEmpty = items.length === 0;
+          track.hidden = isEmpty;
+          emptyEl.hidden = !isEmpty;
+
+          const cookedCount = items.filter((r) => !!cookedMap[r.slug]).length;
+          if (items.length > 0) {
+            progressPill.textContent = `${cookedCount} / ${items.length} cuisinée${cookedCount > 1 ? 's' : ''}`;
+            progressPill.hidden = false;
+            newWeekBtn.hidden = cookedCount === 0;
+          } else {
+            progressPill.hidden = true;
+            newWeekBtn.hidden = true;
+          }
+
+          items.forEach((r, idx) => {
+            const isCooked = !!cookedMap[r.slug];
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            slide.setAttribute('role', 'group');
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', `${idx + 1} sur ${items.length}`);
+
+            slide.innerHTML = `
+              <article class="card${isCooked ? ' is-cooked' : ''}">
+                <a class="card-main" href="${r.url}">
+                  <div class="card-media">
+                    <img src="${r.image}" alt="${r.alt}" />
+                    ${isCooked ? '<span class="cooked-pill">Cuisinée ✓</span>' : ''}
+                  </div>
+                  <div class="card-body">
+                    <span class="card-tag">${r.tag}</span>
+                    <h3 class="card-title">${r.titre}</h3>
+                    <p class="card-meta">${r.meta}</p>
+                  </div>
+                </a>
+                <div class="card-actions">
+                  <button type="button" class="card-action-btn" data-action="cook" aria-pressed="${isCooked ? 'true' : 'false'}">
+                    ${isCooked ? '✓ Cuisinée' : 'Marquer cuisinée'}
+                  </button>
+                  <button type="button" class="card-action-btn is-remove" data-action="remove" aria-label="Retirer ${r.titreCourt} du menu" title="Retirer du menu">✕</button>
+                </div>
+              </article>
+            `;
+
+            const cookBtn = slide.querySelector('[data-action="cook"]');
+            cookBtn.addEventListener('click', () => {
+              const nowCooked = cat.toggleCooked(r.slug);
+              renderMenuCarousel();
+              if (window.MCM_UI) {
+                window.MCM_UI.showToast(nowCooked ? `${r.titreCourt} marquée cuisinée ✓` : `${r.titreCourt} remise à cuisiner`);
+              }
+            });
+
+            const removeBtn = slide.querySelector('[data-action="remove"]');
+            removeBtn.addEventListener('click', () => {
+              cat.toggleMenuSlug(r.slug);
+              renderMenuCarousel();
+              if (window.MCM_UI) {
+                window.MCM_UI.showToast(`${r.titreCourt} retirée du menu`, 'Catalogue', './recettes.html');
+              }
+            });
+
+            track.appendChild(slide);
+            slides.push(slide);
+
+            const marker = document.createElement('button');
+            marker.type = 'button';
+            marker.setAttribute('aria-label', `Aller à la recette ${idx + 1} : ${r.titreCourt}`);
+            if (idx === 0) marker.setAttribute('aria-current', 'true');
+            marker.addEventListener('click', () => scrollToSlide(idx));
+            markersNav.appendChild(marker);
+            markers.push(marker);
+          });
+
+          settledIndex = 0;
+          activeMarkerIndex = 0;
+          requestAnimationFrame(() => syncCarouselVisibility(0));
+        }
+
         prevBtn.addEventListener('click', () => {
-          const base = pendingTarget !== null ? pendingTarget : nearestIndex();
-          scrollToSlide(base - 1);
+          const baseIdx = pendingTarget !== null ? pendingTarget : nearestIndex();
+          scrollToSlide(baseIdx - 1);
         });
 
         nextBtn.addEventListener('click', () => {
-          const base = pendingTarget !== null ? pendingTarget : nearestIndex();
-          scrollToSlide(base + 1);
+          const baseIdx = pendingTarget !== null ? pendingTarget : nearestIndex();
+          scrollToSlide(baseIdx + 1);
+        });
+
+        restoreBtn.addEventListener('click', () => {
+          cat.restorePreviousMenu();
+          renderMenuCarousel();
+          if (window.MCM_UI) window.MCM_UI.showToast('Menu de la semaine passée restauré.');
+        });
+
+        newWeekBtn.addEventListener('click', async () => {
+          if (!window.MCM_UI) return;
+          const ok = await window.MCM_UI.confirmDialog({
+            title: 'Démarrer une nouvelle semaine ?',
+            message: 'Les badges « Cuisinée ✓ » seront remis à zéro. Vos recettes restent dans le carrousel.',
+            confirmLabel: 'Remettre à zéro',
+            cancelLabel: 'Annuler'
+          });
+          if (ok) {
+            cat.resetCooked();
+            renderMenuCarousel();
+            window.MCM_UI.showToast('Prêt pour une nouvelle semaine !');
+          }
         });
 
         track.addEventListener('scroll', () => {
@@ -876,8 +1042,13 @@
           track.addEventListener('scrollend', () => onSettled(true));
         }
 
-        window.addEventListener('resize', () => syncButtons(nearestIndex()), { passive: true });
-        syncButtons(0);
+        window.addEventListener('resize', () => syncCarouselVisibility(nearestIndex()), { passive: true });
+        window.addEventListener('pageshow', renderMenuCarousel);
+        window.addEventListener('storage', (e) => {
+          if (e.key === cat.MENU_KEY || e.key === cat.COOKED_KEY) renderMenuCarousel();
+        });
+
+        renderMenuCarousel();
       }
     })();
   </script>
