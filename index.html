@@ -72,11 +72,143 @@
       padding-bottom: 0.35rem;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 0.9rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+
+    .carousel {
       margin-bottom: 2.25rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .carousel-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--accent-dark);
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .carousel-btn:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .carousel-btn:focus-visible,
+    .carousel-markers button:focus-visible,
+    .carousel-track:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 1.15rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      padding: 0.25rem 0.15rem 0.75rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .carousel-track {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .carousel-slide {
+      flex: 0 0 min(300px, 84%);
+      scroll-snap-align: center;
+      display: flex;
+    }
+
+    .carousel-slide .card {
+      width: 100%;
+    }
+
+    .carousel-markers {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.35rem;
+    }
+
+    .carousel-markers button {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 999px;
+      touch-action: manipulation;
+    }
+
+    .carousel-markers button::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border);
+      border: 1.5px solid var(--muted);
+      transition: width 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .carousel-markers button[aria-current="true"]::after {
+      width: 24px;
+      background: var(--accent);
+      border-color: var(--accent-dark);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .card {
@@ -424,44 +556,64 @@
       <p class="subtitle">Recettes faciles imprimables en noir &amp; blanc (recto-verso paysage) et listes d'épicerie optimisées.</p>
     </header>
 
-    <h2>Recettes</h2>
-    <div class="grid">
-      <a class="card" href="recettes/recette-poulet-roti.html">
-        <img src="recettes/poulet-roti.jpg" alt="Pilons de poulet rôtis à l'ail et légumes" />
-        <div class="card-body">
-          <span class="card-tag">1 plaque • 4 portions</span>
-          <h3 class="card-title">Pilons de poulet rôtis à l'ail et légumes</h3>
-          <p class="card-meta">Prép. 10 min • Cuisson 40–45 min • 400 °F</p>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Recettes du carnet">
+      <div class="section-head">
+        <h2>Recettes</h2>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-direction="previous" aria-label="Recette précédente">‹</button>
+          <button type="button" class="carousel-btn" data-direction="next" aria-label="Recette suivante">›</button>
         </div>
-      </a>
+      </div>
 
-      <a class="card" href="recettes/recette-soupe-porc-legumes.html">
-        <img src="recettes/soupe-porc-legumes.jpg" alt="Soupe-repas rustique au porc haché et légumes" />
-        <div class="card-body">
-          <span class="card-tag">1 chaudron • 4 à 6 portions</span>
-          <h3 class="card-title">Soupe-repas rustique au porc haché et légumes</h3>
-          <p class="card-meta">Prép. 10 min • Cuisson 25 min • Étapes illustrées N&amp;B</p>
+      <div class="carousel-track" tabindex="0" role="group" aria-label="Liste des recettes">
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 4" data-marker-name="Aller à la recette 1 : Pilons de poulet rôtis">
+          <a class="card" href="recettes/recette-poulet-roti.html">
+            <img src="recettes/poulet-roti.jpg" alt="Pilons de poulet rôtis à l'ail et légumes" />
+            <div class="card-body">
+              <span class="card-tag">1 plaque • 4 portions</span>
+              <h3 class="card-title">Pilons de poulet rôtis à l'ail et légumes</h3>
+              <p class="card-meta">Prép. 10 min • Cuisson 40–45 min • 400 °F</p>
+            </div>
+          </a>
         </div>
-      </a>
 
-      <a class="card" href="recettes/recette-pate-chinois.html">
-        <img src="recettes/pate-chinois.jpg" alt="Pâté chinois maison (version rustique aux légumes)" />
-        <div class="card-body">
-          <span class="card-tag">Plat au four • 4 à 6 portions</span>
-          <h3 class="card-title">Pâté chinois maison (version rustique aux légumes)</h3>
-          <p class="card-meta">Prép. 20 min • Cuisson 25 min • 375 °F</p>
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 4" data-marker-name="Aller à la recette 2 : Soupe-repas rustique au porc">
+          <a class="card" href="recettes/recette-soupe-porc-legumes.html">
+            <img src="recettes/soupe-porc-legumes.jpg" alt="Soupe-repas rustique au porc haché et légumes" />
+            <div class="card-body">
+              <span class="card-tag">1 chaudron • 4 à 6 portions</span>
+              <h3 class="card-title">Soupe-repas rustique au porc haché et légumes</h3>
+              <p class="card-meta">Prép. 10 min • Cuisson 25 min • Étapes illustrées</p>
+            </div>
+          </a>
         </div>
-      </a>
 
-      <a class="card" href="recettes/recette-chili-vegetarien.html">
-        <img src="recettes/chili-vegetarien.jpg" alt="Chili végétarien aux deux haricots, maïs et quinoa" />
-        <div class="card-body">
-          <span class="card-tag">🌱 Végétarien • 1 chaudron • 4 à 6 portions</span>
-          <h3 class="card-title">Chili végétarien aux deux haricots, maïs et quinoa</h3>
-          <p class="card-meta">Prép. 10 min • Cuisson 30 min • Congelable</p>
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 4" data-marker-name="Aller à la recette 3 : Pâté chinois maison">
+          <a class="card" href="recettes/recette-pate-chinois.html">
+            <img src="recettes/pate-chinois.jpg" alt="Pâté chinois maison (version rustique aux légumes)" />
+            <div class="card-body">
+              <span class="card-tag">Plat au four • 4 à 6 portions</span>
+              <h3 class="card-title">Pâté chinois maison (version rustique aux légumes)</h3>
+              <p class="card-meta">Prép. 20 min • Cuisson 25 min • 375 °F</p>
+            </div>
+          </a>
         </div>
-      </a>
-    </div>
+
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 sur 4" data-marker-name="Aller à la recette 4 : Chili végétarien">
+          <a class="card" href="recettes/recette-chili-vegetarien.html">
+            <img src="recettes/chili-vegetarien.jpg" alt="Chili végétarien aux deux haricots, maïs et quinoa" />
+            <div class="card-body">
+              <span class="card-tag">🌱 Végétarien • 1 chaudron • 4 à 6 portions</span>
+              <h3 class="card-title">Chili végétarien aux deux haricots, maïs et quinoa</h3>
+              <p class="card-meta">Prép. 10 min • Cuisson 30 min • Congelable</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <p class="visually-hidden" role="status" aria-live="polite"></p>
+      <nav class="carousel-markers" aria-label="Choisir une recette"></nav>
+    </section>
 
     <h2>Banque d'idées de recettes</h2>
     <a class="list-card" href="listes/banque-recettes.html">
@@ -601,6 +753,132 @@
           detail.innerHTML = profiles[tab.dataset.profile] || '';
         });
       });
+
+      // Carrousel de recettes (scroll-snap natif + contrôles accessibles)
+      const carousel = document.querySelector('.carousel');
+      if (carousel) {
+        const track = carousel.querySelector('.carousel-track');
+        const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+        const prevBtn = carousel.querySelector('[data-direction="previous"]');
+        const nextBtn = carousel.querySelector('[data-direction="next"]');
+        const markersNav = carousel.querySelector('.carousel-markers');
+        const statusEl = carousel.querySelector('[role="status"]');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        let settledIndex = 0;
+        let activeMarkerIndex = 0;
+        let pendingTarget = null;
+        let pendingStartLeft = null;
+        let rafPending = false;
+        let scrollFallbackTimer = null;
+
+        const markers = slides.map((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', slide.dataset.markerName || `Recette ${idx + 1}`);
+          if (idx === 0) btn.setAttribute('aria-current', 'true');
+          btn.addEventListener('click', () => scrollToSlide(idx));
+          markersNav.appendChild(btn);
+          return btn;
+        });
+
+        function nearestIndex() {
+          const trackRect = track.getBoundingClientRect();
+          const trackCenter = trackRect.left + trackRect.width / 2;
+          let best = 0;
+          let bestDist = Infinity;
+          slides.forEach((slide, idx) => {
+            const r = slide.getBoundingClientRect();
+            const dist = Math.abs((r.left + r.width / 2) - trackCenter);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = idx;
+            }
+          });
+          return best;
+        }
+
+        function setActiveMarker(idx) {
+          if (idx === activeMarkerIndex) return;
+          activeMarkerIndex = idx;
+          markers.forEach((m, i) => {
+            if (i === idx) m.setAttribute('aria-current', 'true');
+            else m.removeAttribute('aria-current');
+          });
+        }
+
+        function syncButtons(idx) {
+          const atStart = idx <= 0 && track.scrollLeft <= 2;
+          const atEnd = idx >= slides.length - 1 && (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+          if (atStart && document.activeElement === prevBtn) nextBtn.focus();
+          if (atEnd && document.activeElement === nextBtn) prevBtn.focus();
+          prevBtn.disabled = atStart;
+          nextBtn.disabled = atEnd;
+        }
+
+        function scrollToSlide(idx) {
+          const targetIdx = Math.max(0, Math.min(slides.length - 1, idx));
+          const slide = slides[targetIdx];
+          const trackRect = track.getBoundingClientRect();
+          const slideRect = slide.getBoundingClientRect();
+          const delta = (slideRect.left + slideRect.width / 2) - (trackRect.left + trackRect.width / 2);
+          pendingTarget = targetIdx;
+          pendingStartLeft = track.scrollLeft;
+          setActiveMarker(targetIdx);
+          track.scrollBy({
+            left: delta,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth'
+          });
+        }
+
+        function onSettled(announce) {
+          if (pendingTarget !== null && pendingStartLeft !== null && Math.abs(track.scrollLeft - pendingStartLeft) < 1 && pendingTarget !== nearestIndex()) {
+            return;
+          }
+          const idx = nearestIndex();
+          pendingTarget = null;
+          pendingStartLeft = null;
+          setActiveMarker(idx);
+          syncButtons(idx);
+          if (announce && idx !== settledIndex) {
+            settledIndex = idx;
+            statusEl.textContent = `Recette ${idx + 1} sur ${slides.length}`;
+          } else {
+            settledIndex = idx;
+          }
+        }
+
+        prevBtn.addEventListener('click', () => {
+          const base = pendingTarget !== null ? pendingTarget : nearestIndex();
+          scrollToSlide(base - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+          const base = pendingTarget !== null ? pendingTarget : nearestIndex();
+          scrollToSlide(base + 1);
+        });
+
+        track.addEventListener('scroll', () => {
+          if (pendingTarget === null && !rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              setActiveMarker(nearestIndex());
+            });
+          }
+          if (!('onscrollend' in window)) {
+            clearTimeout(scrollFallbackTimer);
+            scrollFallbackTimer = setTimeout(() => onSettled(true), 120);
+          }
+        }, { passive: true });
+
+        if ('onscrollend' in window) {
+          track.addEventListener('scrollend', () => onSettled(true));
+        }
+
+        window.addEventListener('resize', () => syncButtons(nearestIndex()), { passive: true });
+        syncButtons(0);
+      }
     })();
   </script>
 </body>
