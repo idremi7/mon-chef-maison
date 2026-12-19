@@ -27,12 +27,13 @@ Carnet de recettes personnelles et planificateur d'épicerie économique basé s
 - **Contenu des recettes :** Fiches génériques et réutilisables (sans prix ni mentions de circulaire sur la fiche recette; les prix vont dans `listes/`).
 
 ## Préférences (à personnaliser au besoin)
-- **Épiceries favorites :** Maxi (`https://www.maxi.ca/fr`) et Super C (`https://www.superc.ca/fr`) en comparatif hebdomadaire (+ IGA `https://www.iga.net/fr` au besoin)
+- **Épiceries favorites :** Maxi (`https://www.maxi.ca/fr`) et Super C (`https://www.superc.ca/fr`) en comparatif hebdomadaire (+ IGA `https://www.iga.net/fr` et Walmart `https://www.walmart.ca/fr` au besoin)
 - **Succursales exactes :**
   - **Super C Portland (#26127)** : `3050 Boulevard de Portland, Sherbrooke, QC`
   - **Maxi Portland** : `3025 Boulevard de Portland, Sherbrooke, QC J1L 2Y7` *(juste en face du Super C)*
   - **IGA Sherbrooke (Lionel-Groulx)** : `900 Boulevard Lionel-Groulx, Sherbrooke, QC J1L 0H5`
-- **Vérification des prix & liens produits :** Pour chaque article en spécial proposé (recettes ou coups de cœur économiques), **toujours fournir le lien direct vers la fiche produit sur `superc.ca` ou `maxi.ca`** (ou la circulaire officielle) afin de vérifier le format exact et la disponibilité en succursale avant de partir.
+  - **Walmart Sherbrooke** : `4050 Boulevard Josaphat-Rancourt, Sherbrooke, QC J1L 3C6`
+- **Vérification des prix & liens produits :** Pour chaque article en spécial proposé (recettes ou coups de cœur économiques), **toujours fournir le lien direct vers la fiche produit sur `superc.ca`, `maxi.ca`, `iga.net` ou `walmart.ca`** (ou la circulaire officielle) afin de vérifier le format exact et la disponibilité en succursale avant de partir.
 - **Portions habituelles :** 4 portions
 - **Régime / Préférence alimentaire :** **Flexitarien** — objectif de réduire la consommation de viande (privilégier les plats végétariens à base de légumineuses, tofu, quinoa, œufs, fromages ou les plats hybrides réduits en viande ; écouler d'abord la viande déjà au congélateur avant d'en racheter).
 - **Exclusions / Allergies :** **Pas d'agneau** (exclure des analyses de circulaires et des propositions de recettes).
