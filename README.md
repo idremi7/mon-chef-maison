@@ -33,7 +33,9 @@ Carnet de recettes personnelles et planificateur d'épicerie économique basé s
   - **Maxi Portland** : `3025 Boulevard de Portland, Sherbrooke, QC J1L 2Y7` *(juste en face du Super C)*
   - **IGA Sherbrooke (Lionel-Groulx)** : `900 Boulevard Lionel-Groulx, Sherbrooke, QC J1L 0H5`
   - **Walmart Sherbrooke** : `4050 Boulevard Josaphat-Rancourt, Sherbrooke, QC J1L 3C6`
-- **Vérification des prix & liens produits :** Pour chaque article en spécial proposé (recettes ou coups de cœur économiques), **toujours fournir le lien direct vers la fiche produit sur `superc.ca`, `maxi.ca`, `iga.net` ou `walmart.ca`** (ou la circulaire officielle) afin de vérifier le format exact et la disponibilité en succursale avant de partir.
+- **Vérification des prix & circulaires (hybride) :**
+  - **Optionnel (fiabilité 100 %) :** glisser les PDF officiels des circulaires dans `data/circulaires/` (non envoyés sur GitHub) ou dans le chat — ils sont lus en priorité s'ils sont présents.
+  - **Par défaut (sans effort) :** si aucun PDF n'est présent, recherche web automatique avec vérification du **format exact** (bloc, râpé, tranches, collations) et **lien direct vers la fiche produit sur `superc.ca`, `maxi.ca`, `iga.net` ou `walmart.ca`**.
 - **Portions habituelles :** 4 portions
 - **Régime / Préférence alimentaire :** **Flexitarien** — objectif de réduire la consommation de viande (privilégier les plats végétariens à base de légumineuses, tofu, quinoa, œufs, fromages ou les plats hybrides réduits en viande ; écouler d'abord la viande déjà au congélateur avant d'en racheter).
 - **Exclusions / Allergies :** **Pas d'agneau** (exclure des analyses de circulaires et des propositions de recettes).

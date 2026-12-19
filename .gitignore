@@ -7,3 +7,6 @@ desktop.ini
 *.tmp
 *.bak
 *~
+
+# Circulaires PDF locales (optionnelles, non versionnées)
+data/circulaires/*.pdf
