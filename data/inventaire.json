@@ -1,6 +1,6 @@
 {
-  "derniere_mise_a_jour": "2026-12-14",
-  "succursale": "Maxi Sherbrooke (secteur J1J)",
+  "derniere_mise_a_jour": "2026-12-19",
+  "succursale": "Maxi Sherbrooke (secteur J1J) & Super C Portland (#26127, 3050 Boul. de Portland, Sherbrooke)",
   "note_inventaire": "Ménage/tri en cours dans le frigo, le congélateur et le garde-manger : toujours valider avec l'utilisateur que les ingrédients listés en stock sont bien disponibles et encore bons avant de finaliser une recette ou une liste d'épicerie.",
   "consigne_planification": {
     "periode_active": "2026-12-17 au 2026-12-31",
@@ -52,6 +52,27 @@
       "item": "Plat ou sac surgelé bleu",
       "quantite": "1 sac/boîte",
       "note": "Fond du congélateur — étiquette partiellement cachée, à préciser"
+    },
+    {
+      "item": "Beurre Selection (454 g)",
+      "quantite": "1 brique",
+      "date_achat": "2026-12-19",
+      "cout_estime": 4.75,
+      "note": "Réserve Super C Portland — congelé tel quel pour janvier"
+    },
+    {
+      "item": "Pain tranché Les Grains St-Méthode 9 grains entiers (600 g)",
+      "quantite": "2 pains",
+      "date_achat": "2026-12-19",
+      "cout_estime": 8.91,
+      "note": "Promo 2 / 8,91 $ Super C Portland — au congélateur / comptoir"
+    },
+    {
+      "item": "Pain aux raisins Sun-Maid",
+      "quantite": "1 pain",
+      "date_achat": "2026-12-19",
+      "cout_estime": 3.99,
+      "note": "Super C Portland — déjeuners / congélateur"
     }
   ],
   "frigo": [
@@ -234,6 +255,20 @@
     {
       "item": "Pâtes fusilli (Sans nom)",
       "quantite": "1 sac (900 g)"
+    },
+    {
+      "item": "Pâtes alimentaires Selection",
+      "quantite": "3 sacs (900 g ch.)",
+      "date_achat": "2026-12-19",
+      "cout_estime": 5.00,
+      "note": "Promo 3 / 5,00 $ Super C Portland"
+    },
+    {
+      "item": "Lait de coco Lucky Koi (400 ml)",
+      "quantite": "2 boîtes",
+      "date_achat": "2026-12-19",
+      "cout_estime": 1.98,
+      "note": "0,99 $/ch. Super C Portland — idéal pour caris et soupes végétariennes"
     },
     {
       "item": "Quinoa biologique",

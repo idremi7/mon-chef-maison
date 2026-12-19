@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liste d'épicerie — Coups de cœur Super C — Mon Chef Maison</title>
+  <title>Liste d'épicerie — Mon Chef Maison</title>
   <style>
     :root {
       --bg: #f6f1e7;
@@ -24,253 +24,106 @@
 
     body {
       margin: 0;
-      padding: 1.5rem 1rem 3rem;
+      padding: 2rem 1rem 3rem;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .toolbar {
-      max-width: 780px;
-      margin: 0 auto 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
+    .top-bar {
+      margin-bottom: 1rem;
     }
 
-    .btn-link,
-    .btn-reset {
+    .btn-back {
+      display: inline-block;
       background: var(--paper);
       color: var(--ink);
       border: 1.5px solid var(--border);
-      padding: 0.5rem 0.85rem;
-      font-size: 0.88rem;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.9rem;
       font-weight: 600;
       border-radius: 6px;
       text-decoration: none;
-      cursor: pointer;
     }
 
-    .btn-link:hover,
-    .btn-reset:hover {
+    .btn-back:hover {
       background: var(--soft);
       border-color: var(--accent);
     }
 
-    .btn-print {
-      background: var(--accent);
-      color: #ffffff;
-      border: 2px solid var(--accent);
-      padding: 0.5rem 1.05rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .btn-print:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-    }
-
-    .sheet {
-      max-width: 780px;
-      margin: 0 auto;
+    .status-card {
       background: var(--paper);
-      border: 1px solid var(--border);
-      padding: 1.7rem 2rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    header {
-      border-bottom: 2.5px solid var(--line);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.25rem;
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--herb);
+      border-radius: 10px;
+      padding: 1.75rem 1.85rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     }
 
     .eyebrow {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--herb);
-    }
-
-    #progress-badge {
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #eef6f0;
-      color: var(--herb);
-      border: 1px solid #c5decb;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
+      margin-bottom: 0.3rem;
     }
 
     h1 {
-      margin: 0 0 0.35rem;
+      margin: 0 0 0.65rem;
       font-size: 1.65rem;
       line-height: 1.2;
       color: var(--ink);
     }
 
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem 1.3rem;
-      font-size: 0.9rem;
+    p {
+      margin: 0 0 1.25rem;
       color: var(--muted);
-    }
-
-    .meta strong {
-      color: var(--ink);
-    }
-
-    .section-title {
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-dark);
-      margin: 1.05rem 0 0.45rem;
-      border-bottom: 1.5px solid var(--line);
-      padding-bottom: 0.25rem;
-    }
-
-    ul.shop-list {
-      list-style: none;
-      margin: 0 0 0.6rem;
-      padding: 0;
-    }
-
-    ul.shop-list li {
-      border-bottom: 1px dashed #bdbdbd;
-      padding: 0.45rem 0.2rem;
-    }
-
-    .item-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-      cursor: pointer;
-    }
-
-    .item-left {
-      display: flex;
-      align-items: baseline;
-      gap: 0.6rem;
-    }
-
-    .item-left input[type="checkbox"] {
-      width: 1.05rem;
-      height: 1.05rem;
-      accent-color: var(--herb);
-      cursor: pointer;
-      flex-shrink: 0;
-      transform: translateY(2px);
-    }
-
-    .item-name {
       font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--ink);
     }
 
-    .item-note {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    .item-price {
-      font-weight: 700;
-      color: var(--accent-dark);
-      white-space: nowrap;
-      font-size: 0.95rem;
-    }
-
-    li.checked .item-name,
-    li.checked .item-note,
-    li.checked .item-price {
-      text-decoration: line-through;
-      opacity: 0.55;
-    }
-
-    .summary-box {
-      margin-top: 1.15rem;
-      border: 1.5px solid #e7cfa8;
-      border-left: 5px solid var(--accent);
-      background: var(--soft);
-      padding: 0.9rem 1.05rem;
-      border-radius: 0 6px 6px 0;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-      gap: 1rem;
-    }
-
-    .summary-sub {
-      font-size: 0.87rem;
-      color: var(--muted);
-      margin: 0.25rem 0 0;
-    }
-
-    .footer-links {
-      margin-top: 1rem;
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      font-size: 0.88rem;
+      gap: 0.7rem;
+      align-items: center;
     }
 
-    .footer-links a {
-      color: var(--herb);
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      padding: 0.6rem 1.15rem;
+      border-radius: 6px;
+      font-size: 0.93rem;
       font-weight: 600;
       text-decoration: none;
     }
 
-    .footer-links a:hover {
-      text-decoration: underline;
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
     }
 
-    @media (max-width: 600px) {
-      .sheet {
-        padding: 1.2rem;
-      }
-      .summary-row {
-        flex-direction: column;
-        gap: 0.2rem;
-      }
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1.5px solid #e7cfa8;
+      padding: 0.58rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
     }
 
-    @page {
-      size: letter portrait;
-      margin: 1cm;
+    .btn-secondary:hover {
+      border-color: var(--accent);
     }
 
     @media print {
@@ -280,9 +133,7 @@
         --ink: #111111;
         --muted: #4a4a4a;
         --accent: #111111;
-        --accent-dark: #111111;
         --herb: #111111;
-        --line: #222222;
         --border: #cfcfcf;
         --soft: #f7f7f7;
       }
@@ -290,206 +141,35 @@
         background: #ffffff;
         padding: 0;
       }
-      .toolbar,
-      .footer-links,
-      #progress-badge {
+      .top-bar {
         display: none;
       }
-      .sheet {
-        border: none;
+      .status-card {
         box-shadow: none;
-        padding: 0;
-        max-width: 100%;
-      }
-      .item-price {
-        color: #111111;
-      }
-      .summary-box {
-        background: #f7f7f7;
         border: 2px solid #222222;
-        border-radius: 6px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
       }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <a class="btn-link" href="../index.html">← Retour au carnet</a>
-    <div class="toolbar-actions">
-      <a class="btn-link" href="plan-prep.html">Plan de préparation</a>
-      <button type="button" class="btn-reset" id="btn-reset">Réinitialiser</button>
-      <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimer (N&amp;B)</button>
+  <div class="container">
+    <div class="top-bar">
+      <a class="btn-back" href="../index.html">← Retour au carnet</a>
     </div>
-  </div>
 
-  <main class="sheet">
-    <header>
-      <div class="header-top">
-        <div class="eyebrow">Super C Sherbrooke • Circulaire 17 au 23 déc. 2026</div>
-        <span id="progress-badge">0 / 6 cochés</span>
-      </div>
-      <h1>Coups de cœur économiques (réserves janvier)</h1>
-      <div class="meta">
-        <span><strong>Objectif :</strong> Stockage longue conservation &amp; congélation (profil flexitarien)</span>
-        <span><strong>Estimation :</strong> ~24,90 $ (avant taxes, 0 $ taxe)</span>
-      </div>
-    </header>
-
-    <h2 class="section-title">Garde-manger longue conservation</h2>
-    <ul class="shop-list">
-      <li>
-        <label class="item-row">
-          <span class="item-left">
-            <input type="checkbox" data-id="sc-lait-coco" />
-            <span>
-              <span class="item-name">Lait de coco Lucky Koi (400 ml) — 2 boîtes</span>
-              <span class="item-note">0,99 $/ch. • Parfait pour caris végétariens aux légumes/légumineuses ou soupes crémeuses</span>
-            </span>
-          </span>
-          <span class="item-price">1,98 $</span>
-        </label>
-      </li>
-      <li>
-        <label class="item-row">
-          <span class="item-left">
-            <input type="checkbox" data-id="sc-pates-900g" />
-            <span>
-              <span class="item-name">Pâtes alimentaires Selection (900 g) — 3 sacs</span>
-              <span class="item-note">Spécial 3 pour 5,00 $ (1,67 $/sac) • Varier les formats pour les plats de janvier</span>
-            </span>
-          </span>
-          <span class="item-price">5,00 $</span>
-        </label>
-      </li>
-    </ul>
-
-    <h2 class="section-title">Produits laitiers (à congeler pour janvier)</h2>
-    <ul class="shop-list">
-      <li>
-        <label class="item-row">
-          <span class="item-left">
-            <input type="checkbox" data-id="sc-beurre" />
-            <span>
-              <span class="item-name">Beurre Selection (454 g) — 1 brique</span>
-              <span class="item-note">Se congèle tel quel dans son emballage (jusqu'à 6 mois)</span>
-            </span>
-          </span>
-          <span class="item-price">4,75 $</span>
-        </label>
-      </li>
-      <li>
-        <label class="item-row">
-          <span class="item-left">
-            <input type="checkbox" data-id="sc-fromage" />
-            <span>
-              <span class="item-name">Fromage en bloc P'tit Québec ou Cracker Barrel (format sél.) — 1 bloc</span>
-              <span class="item-note">Râper et congeler en sac Ziploc plat pour les gratins et pâtes de janvier</span>
-            </span>
-          </span>
-          <span class="item-price">3,99 $</span>
-        </label>
-      </li>
-    </ul>
-
-    <h2 class="section-title">Boulangerie (congelable)</h2>
-    <ul class="shop-list">
-      <li>
-        <label class="item-row">
-          <span class="item-left">
-            <input type="checkbox" data-id="sc-pain-st-methode" />
-            <span>
-              <span class="item-name">Les Grains St-Méthode — 9 grains entiers (600 g) — 1 pain</span>
-              <span class="item-note">Prix rég. 5,19 $ (vérifier si offre 2 / 8,91 $ en magasin) • Se congèle très bien tranché</span>
-            </span>
-          </span>
-          <span class="item-price">~5,19 $</span>
-        </label>
-      </li>
-      <li>
-        <label class="item-row">
-          <span class="item-left">
-            <input type="checkbox" data-id="sc-pain-sunmaid" />
-            <span>
-              <span class="item-name">Pain aux raisins Sun-Maid — 1 pain</span>
-              <span class="item-note">Spécial circulaire (-30 %) • Se congèle très bien tranché pour les déjeuners</span>
-            </span>
-          </span>
-          <span class="item-price">3,99 $</span>
-        </label>
-      </li>
-    </ul>
-
-    <div class="summary-box">
-      <div class="summary-row">
-        <span>Total estimé — Liste Super C</span>
-        <span>~24,90 $</span>
-      </div>
-      <p class="summary-sub">
-        <strong>100 % longue conservation / congelable :</strong> aucun achat périssable pour la semaine des Fêtes.
-        Pensez à activer vos coupons sur votre carte <strong>Moi</strong> avant la caisse (+75 pts Selection, -1 $ fromage râpé P'tit Québec Mozzarella si applicable).
+    <main class="status-card">
+      <div class="eyebrow">Épicerie complétée ✓</div>
+      <h1>Aucune liste d'épicerie en attente</h1>
+      <p>
+        Votre dernière épicerie (19 déc. 2026 — Super C Portland, 3050 Boul. de Portland) a été archivée et ajoutée à l'inventaire.
+        Revenez ici lors de la prochaine analyse de circulaires!
       </p>
-    </div>
-
-    <div class="footer-links">
-      <a href="plan-prep.html">→ Guide de congélation &amp; conservation</a>
-      <a href="archives/2026-12-13.html">→ Voir la dernière archive (13 déc. 2026)</a>
-    </div>
-  </main>
-
-  <script>
-    const STORAGE_KEY = 'mcm_epicerie_2026_12_18_superc';
-    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
-    const badge = document.getElementById('progress-badge');
-    const resetBtn = document.getElementById('btn-reset');
-
-    function loadState() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      } catch {
-        return {};
-      }
-    }
-
-    function saveState(state) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-    }
-
-    function refreshUI() {
-      let checked = 0;
-      checkboxes.forEach((cb) => {
-        const li = cb.closest('li');
-        if (cb.checked) {
-          checked += 1;
-          li.classList.add('checked');
-        } else {
-          li.classList.remove('checked');
-        }
-      });
-      badge.textContent = `${checked} / ${checkboxes.length} cochés`;
-    }
-
-    const initial = loadState();
-    checkboxes.forEach((cb) => {
-      if (initial[cb.dataset.id]) cb.checked = true;
-      cb.addEventListener('change', () => {
-        const state = loadState();
-        state[cb.dataset.id] = cb.checked;
-        saveState(state);
-        refreshUI();
-      });
-    });
-
-    resetBtn.addEventListener('click', () => {
-      checkboxes.forEach((cb) => (cb.checked = false));
-      saveState({});
-      refreshUI();
-    });
-
-    refreshUI();
-  </script>
+      <div class="actions">
+        <a class="btn-primary" href="archives/2026-12-19.html">Voir l'archive du 19 déc. 2026 (24,63 $) →</a>
+        <a class="btn-secondary" href="plan-prep.html">Guide de préparation &amp; congélation</a>
+        <a class="btn-secondary" href="archives/2026-12-13.html">Archive du 13 déc. 2026</a>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

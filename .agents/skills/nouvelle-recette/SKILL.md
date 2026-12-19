@@ -42,7 +42,7 @@ Procédure standard pour ajouter une recette économique au carnet `Mon Chef Mai
 4. **Mettre à jour `index.html` et `listes/liste-epicerie.html`**
    - Ajouter la carte `<a class="card" href="recettes/recette-<slug>.html">` dans `index.html`.
    - Mettre à jour la carte `Épicerie` dans `index.html` (retirer la classe `.done` si la liste passe d'un état en attente à une liste active, indiquer portions et coût estimé).
-   - Mettre à jour `listes/liste-epicerie.html` : inclure les nouveaux ingrédients et prix (base circulaire Maxi, en tenant compte des barquettes ~1 kg pour la viande hachée), les cases à cocher interactives (`localStorage`), le compteur `#progress-badge`, le bouton `#btn-reset` et un lien vers `plan-prep.html`.
+   - Mettre à jour `listes/liste-epicerie.html` : inclure les nouveaux ingrédients, leurs prix (en tenant compte des barquettes ~1 kg pour la viande hachée) et un **lien direct vers chaque produit trouvé sur `superc.ca` ou `maxi.ca`** (succursales : Super C 3050 Boul. de Portland et Maxi secteur J1J 1L3), les cases à cocher interactives (`localStorage`), le compteur `#progress-badge`, le bouton `#btn-reset` et un lien vers `plan-prep.html`.
 
 5. **Vérification finale**
    - Vérifier que `recettes/recette-<slug>.html` référence `../styles/recette.css`, qu'aucun fichier `.jpg` référencé ne manque dans `recettes/`, et que tous les liens relatifs résolvent.
