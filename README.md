@@ -31,7 +31,7 @@ Carnet de recettes personnelles et planificateur d'épicerie économique basé s
 - **Succursales exactes :**
   - **Super C Portland (#26127)** : `3050 Boulevard de Portland, Sherbrooke, QC`
   - **Maxi Portland** : `3025 Boulevard de Portland, Sherbrooke, QC J1L 2Y7` *(juste en face du Super C)*
-  - **IGA extra Sherbrooke King Ouest** : `3950 Rue King Ouest, Sherbrooke, QC J1L 1P6`
+  - **IGA Sherbrooke (Lionel-Groulx)** : `900 Boulevard Lionel-Groulx, Sherbrooke, QC J1L 0H5`
 - **Vérification des prix & liens produits :** Pour chaque article en spécial proposé (recettes ou coups de cœur économiques), **toujours fournir le lien direct vers la fiche produit sur `superc.ca` ou `maxi.ca`** (ou la circulaire officielle) afin de vérifier le format exact et la disponibilité en succursale avant de partir.
 - **Portions habituelles :** 4 portions
 - **Régime / Préférence alimentaire :** **Flexitarien** — objectif de réduire la consommation de viande (privilégier les plats végétariens à base de légumineuses, tofu, quinoa, œufs, fromages ou les plats hybrides réduits en viande ; écouler d'abord la viande déjà au congélateur avant d'en racheter).
