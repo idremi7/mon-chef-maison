@@ -276,6 +276,30 @@
       }
     }
 
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.45rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
     .quick-add input,
     .quick-add select,
     .stock-search {
@@ -287,6 +311,17 @@
       background: var(--paper);
       color: var(--ink);
       width: 100%;
+    }
+
+    .stock-search {
+      padding-right: 2.7rem;
+    }
+
+    .quick-add input:focus,
+    .quick-add select:focus,
+    .stock-search:focus {
+      border-color: var(--accent);
+      outline: none;
     }
 
     .stock-controls {
@@ -481,7 +516,10 @@
       </form>
 
       <div class="stock-controls">
-        <input type="search" id="stock-search" class="stock-search" placeholder="Filtrer le stock (ex. bœuf, tomates, quinoa, beurre…)" autocomplete="off" />
+        <div class="search-wrap">
+          <input type="search" id="stock-search" class="stock-search" placeholder="Filtrer le stock (ex. bœuf, tomates, quinoa, beurre…)" aria-label="Filtrer le stock" autocomplete="off" />
+          <button type="button" class="search-clear" id="stock-search-clear" aria-label="Effacer le filtre" hidden>✕</button>
+        </div>
         <div class="zone-tabs" role="group" aria-label="Filtrer par emplacement">
           <button type="button" class="zone-chip" data-zone="tout" aria-pressed="true">Tout</button>
           <button type="button" class="zone-chip" data-zone="congelateur" aria-pressed="false">❄️ Congélateur</button>
@@ -514,6 +552,7 @@
       const stockList = document.getElementById('stock-list');
       const stockEmpty = document.getElementById('stock-empty');
       const searchInput = document.getElementById('stock-search');
+      const searchClearBtn = document.getElementById('stock-search-clear');
       const zoneBtns = Array.from(document.querySelectorAll('.zone-chip'));
       const addForm = document.getElementById('quick-add-form');
       const addName = document.getElementById('add-item-name');
@@ -654,8 +693,6 @@
                 type="button"
                 class="stock-toggle"
                 aria-pressed="${isIn ? 'true' : 'false'}"
-                aria-label="${isIn ? 'Marquer épuisé' : 'Remettre en stock'} : ${it.item}"
-                title="${isIn ? 'En stock (cliquer si épuisé)' : 'Épuisé (cliquer pour remettre en stock)'}"
               >${isIn ? '✓' : '—'}</button>
               <div>
                 <span class="stock-name"></span>
@@ -669,10 +706,13 @@
             </div>
           `;
 
+          const toggleBtn = li.querySelector('.stock-toggle');
+          toggleBtn.setAttribute('aria-label', `${isIn ? 'Marquer épuisé' : 'Remettre en stock'} : ${it.item}`);
+          toggleBtn.setAttribute('title', isIn ? 'En stock (cliquer si épuisé)' : 'Épuisé (cliquer pour remettre en stock)');
           li.querySelector('.stock-name').textContent = it.item;
           li.querySelector('.stock-meta').textContent = metaParts.join(' • ');
 
-          li.querySelector('.stock-toggle').addEventListener('click', () => {
+          toggleBtn.addEventListener('click', () => {
             it.enStock = !isIn;
             invApi.saveState(state);
             renderMatches();
@@ -730,6 +770,15 @@
 
       searchInput.addEventListener('input', () => {
         query = invApi.normalizeText(searchInput.value);
+        searchClearBtn.hidden = searchInput.value.length === 0;
+        renderStock();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        query = '';
+        searchClearBtn.hidden = true;
+        searchInput.focus();
         renderStock();
       });
 

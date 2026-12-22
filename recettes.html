@@ -231,6 +231,17 @@
       color: var(--muted);
     }
 
+    .stock-status {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stock-status.is-ready {
+      color: var(--herb);
+      font-weight: 700;
+    }
+
     .extra-section {
       display: flex;
       flex-direction: column;
@@ -384,7 +395,7 @@
 
       function updateMenuCounter() {
         const count = cat.getMenuSlugs().length;
-        menuCounterText.textContent = count <= 1 ? `${count} au menu` : `${count} au menu`;
+        menuCounterText.textContent = `${count} au menu`;
       }
 
       function matchesRecipe(r, stockEval) {
@@ -418,9 +429,9 @@
           let stockLine = '';
           if (ev) {
             if (ev.statut === 'prete') {
-              stockLine = `<p class="card-meta" style="color:var(--herb);font-weight:700;">✓ Prête avec votre stock (${ev.count}/${ev.total})</p>`;
+              stockLine = `<p class="stock-status is-ready">✓ Prête avec votre stock (${ev.count}/${ev.total})</p>`;
             } else {
-              stockLine = `<p class="card-meta">Stock : ${ev.count}/${ev.total} • Manque ${ev.manquants.join(', ')}</p>`;
+              stockLine = `<p class="stock-status">Stock : ${ev.count}/${ev.total} • Manque ${ev.manquants.join(', ')}</p>`;
             }
           }
 
