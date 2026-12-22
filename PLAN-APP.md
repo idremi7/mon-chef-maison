@@ -23,10 +23,10 @@ Recréer l'expérience simple, visuelle et clé en main des boîtes repas (*Hell
 - **En option (`👨‍🍳 Mode cuisine`) :** vue plein écran `<dialog>` natif (`100dvh`, portrait & paysage), une étape en grand à la fois, tiroir rapide *Ingrédients*, bouton `✓ Terminé — Marquer cuisinée` et maintien d'écran actif (*Screen Wake Lock API*), sans chronomètre.
 - Totalement invisible dans `@media print` pour garder intacte l'impression N&B Letter paysage recto-verso.
 
-### Phase 4 *(Reportée — prochaine étape dédiée)* — Vrai gestionnaire d'inventaire & scan de code-barres (`listes/inventaire.html`)
-- Ajout du **5e onglet** (*Inventaire / Stock*) dans la barre de navigation.
-- Gestion complète par zone (**Congélateur • Frigo • Garde-manger**) : boutons `+ / −`, déplacement *Congélateur → Frigo*, alertes de fraîcheur et pont avec la liste d'épicerie.
-- **Scan de code-barres caméra** (`html5-qrcode` / `@zxing/browser` + API gratuite *Open Food Facts* pour les produits québécois) + saisie manuelle rapide pour les viandes/plats maison.
+### Phase 4 *(Réalisée — version simplifiée, sans scan caméra)* — Mini gestionnaire d'inventaire (`listes/inventaire.html`)
+- Ajout du **5e onglet** (*Stock*) dans la barre de navigation.
+- Gestion par zone (**Congélateur • Frigo • Garde-manger**) : boutons `+ / −`, ajout/suppression, détection des recettes faisables et export `inventaire.json` avec prix.
+- **Décision :** le scan de code-barres caméra (*Open Food Facts* / `html5-qrcode`) est **abandonné** afin de garder l'application simple et légère.
 - En Palier 1 statique : persistance `localStorage` + export `inventaire.json` ; en Palier 2 cloud : synchro temps réel Supabase.
 
 ### Phase 5 — Règles, visuels & automatisation
