@@ -43,10 +43,18 @@ Recréer l'expérience simple, visuelle et clé en main des boîtes repas (*Hell
 ## Phase 6 *(Optionnelle — après sondage de Noël via `pitch-noel.html`)* — Édition Famille 2.0
 
 À déclencher uniquement si la famille confirme vouloir utiliser ses propres profils chaque semaine :
-- **Profils utilisateurs familiaux :** chaque foyer/membre configure ses préférences (flexitarien, végétarien, classique), allergies/exclusions, épiceries favorites et son propre inventaire (ou inventaire partagé).
-- **Synchronisation temps réel :** liste d'épicerie et banque de recettes familiale partagée synchronisées entre téléphones (ex. Supabase ou Firebase sur palier gratuit).
-- **Comparateur de circulaires dans le nuage (Option 6A) :** automatisation hebdomadaire du jeudi hébergée (ex. GitHub Actions / Edge Function + Gemini API, ~1,50 à 3 $ CAD/mois) afin de ne plus dépendre du PC allumé.
-- **Plan alternatif BYOA / MCP (Option 6B — 0 $ d'API centrale) :** exposer une petite API REST / serveur MCP sécurisée par jeton personnel afin que **chaque membre de la famille branche son propre agent IA** (Antigravity, Claude, ChatGPT, etc.) directement sur son profil et son inventaire dans l'app!
+- **Architecture retenue (1 seul serveur pour tous, sans IA côté famille) :**
+  - **1 seul site / serveur** partagé par toute la famille (fini les dépôts/serveurs dupliqués).
+  - **Mode éditeur (Rémi + Antigravity) :** une fois par semaine, analyse des circulaires et publication des spéciaux et nouvelles recettes à un seul endroit (ex. `data/speciaux.json` structuré par ville).
+  - **Mode utilisateur (famille, zéro IA) :** les autres membres ouvrent simplement l'app sur leur téléphone, choisissent leur ville une fois et profitent des spéciaux, recettes, menu et liste d'épicerie — sans compte IA ni jeton à configurer.
+- **3 villes à couvrir (6 foyers/membres) :**
+  - **Sherbrooke** *(Rémi + 2 frères)*
+  - **Magog** *(parents — même circulaire régionale Estrie que Sherbrooke dans la plupart des chaînes)*
+  - **Québec** *(1 frère)*
+- **Évolution progressive au besoin :**
+  - *Palier 0 $ (statique) :* chaque membre garde son propre menu, ses cases cochées et son stock localement dans son téléphone (`localStorage`), tout en recevant les spéciaux/recettes communs.
+  - *Palier sync (1 seul Supabase Free) :* ajout de profils familiaux avec synchronisation temps réel (liste d'épicerie / inventaire partagés entre 2 téléphones) si nécessaire.
+  - *Automatisations cloud (Option 6A — Gemini API) ou BYOA / MCP (Option 6B)* : conservées uniquement en options futures si un jour le besoin dépasse la curation hebdomadaire avec Antigravity.
 
 ---
 
