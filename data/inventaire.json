@@ -1,5 +1,5 @@
 {
-  "derniere_mise_a_jour": "2026-12-19",
+  "derniere_mise_a_jour": "2026-12-28",
   "succursale": "Maxi Portland (3025 Boul. de Portland, J1L 2Y7), Super C Portland (#26127, 3050 Boul. de Portland), IGA Lionel-Groulx (900 Bd Lionel-Groulx, J1L 0H5) & Walmart (4050 Bd Josaphat-Rancourt, J1L 3C6), Sherbrooke",
   "note_inventaire": "Ménage/tri en cours dans le frigo, le congélateur et le garde-manger : toujours valider avec l'utilisateur que les ingrédients listés en stock sont bien disponibles et encore bons avant de finaliser une recette ou une liste d'épicerie.",
   "consigne_planification": {
@@ -99,11 +99,6 @@
       "note": "1 dans la porte, 1 sur tablette milieu"
     },
     {
-      "item": "Crème ou lait (petit carton vert/blanc)",
-      "quantite": "1 petit carton",
-      "note": "Porte du frigo, bas gauche — type à préciser"
-    },
-    {
       "item": "Viande hachée fraîche en barquette",
       "quantite": "1 barquette",
       "note": "Tablette milieu droite — rose pâle, porc ou bœuf/poulet à confirmer"
@@ -117,11 +112,6 @@
       "item": "Pains à hot-dog (ou petits pains)",
       "quantite": "1 sac (12 pains, entamé)",
       "note": "Tablette haut gauche"
-    },
-    {
-      "item": "Tranches de fromage fondu (ou cheddar)",
-      "quantite": "1 paquet entamé",
-      "note": "Tiroir de la porte droite"
     },
     {
       "item": "Mayonnaise Hellmann's",
@@ -155,11 +145,6 @@
       "item": "Condiments variés (cornichons/olives, vinaigre de vin rouge, sauces, confiture)",
       "quantite": "Plusieurs pots et bouteilles",
       "note": "Tablette du haut et porte du frigo"
-    },
-    {
-      "item": "Légumes frais (bacs à légumes)",
-      "quantite": "En stock",
-      "note": "Poivron rouge et légumes verts visibles — détail à préciser"
     }
   ],
   "garde_manger": [

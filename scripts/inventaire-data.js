@@ -8,9 +8,9 @@
     { id: 'garde_manger', label: 'Garde-manger', badge: '🥫 Garde-manger' }
   ];
 
-  // Instantané de secours (miroir de data/inventaire.json du 2026-12-19) pour fonctionnement 100 % hors-ligne et file://
+  // Instantané de secours (miroir de data/inventaire.json du 2026-12-28) pour fonctionnement 100 % hors-ligne et file://
   const FALLBACK_DATA = {
-    derniere_mise_a_jour: '2026-12-19',
+    derniere_mise_a_jour: '2026-12-28',
     note_inventaire:
       "Ménage/tri en cours dans le frigo, le congélateur et le garde-manger : toujours vérifier que les ingrédients listés en stock sont bien disponibles et encore bons.",
     consigne_planification: {
@@ -36,18 +36,15 @@
       { item: 'Beurre', quantite: '1 brique entamée', date_achat: '2026-12-13', note: 'Porte du frigo' },
       { item: 'Margarine Becel Original', quantite: '1 contenant', date_achat: '2026-12-13' },
       { item: 'Lait 2 % (Natrel)', quantite: '2 cartons (dont 1 entamé)', date_achat: '2026-12-13' },
-      { item: 'Crème ou lait (petit carton)', quantite: '1 petit carton', note: 'Type à préciser' },
       { item: 'Viande hachée fraîche en barquette', quantite: '1 barquette', note: 'Porc ou bœuf/poulet à confirmer' },
       { item: 'Viande emballée / bacon ou charcuterie', quantite: '1 paquet', note: 'Type à préciser' },
       { item: 'Pains à hot-dog (ou petits pains)', quantite: '1 sac entamé' },
-      { item: 'Tranches de fromage fondu (ou cheddar)', quantite: '1 paquet entamé' },
       { item: "Mayonnaise Hellmann's", quantite: '1 pot' },
       { item: "Sirop d'érable (cruche)", quantite: '1 cruche entamée' },
       { item: 'Vinaigrette Kraft', quantite: '1 bouteille (+ 1 autre)' },
       { item: 'Jus de citron', quantite: '1 bouteille' },
       { item: 'Jus de lime', quantite: '1 bouteille' },
-      { item: 'Moutarde jaune préparée', quantite: '1 bouteille' },
-      { item: 'Légumes frais (poivron rouge et légumes verts)', quantite: 'En stock', note: 'Bacs à légumes — détail à préciser' }
+      { item: 'Moutarde jaune préparée', quantite: '1 bouteille' }
     ],
     garde_manger: [
       { item: 'Pommes de terre Russet', quantite: 'Restes sac 10 lb', date_achat: '2026-12-13' },
