@@ -94,24 +94,9 @@
     },
     {
       "item": "Lait 2 % (Natrel)",
-      "quantite": "2 cartons (dont 1 entamé)",
+      "quantite": "En stock",
       "date_achat": "2026-12-13",
-      "note": "1 dans la porte, 1 sur tablette milieu"
-    },
-    {
-      "item": "Viande hachée fraîche en barquette",
-      "quantite": "1 barquette",
-      "note": "Tablette milieu droite — rose pâle, porc ou bœuf/poulet à confirmer"
-    },
-    {
-      "item": "Viande emballée / bacon ou charcuterie",
-      "quantite": "1 paquet",
-      "note": "Tablette haut droite — type à préciser"
-    },
-    {
-      "item": "Pains à hot-dog (ou petits pains)",
-      "quantite": "1 sac (12 pains, entamé)",
-      "note": "Tablette haut gauche"
+      "note": "Vérifié bon le 2026-12-28"
     },
     {
       "item": "Mayonnaise Hellmann's",
