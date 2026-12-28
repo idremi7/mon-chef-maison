@@ -10,13 +10,6 @@
   },
   "congelateur": [
     {
-      "item": "Bœuf haché mi-maigre",
-      "quantite": "~500 g (~1,1 lb)",
-      "date_achat": "2026-12-13",
-      "cout_estime": 8.28,
-      "note": "Moitié restante d'un paquet d'1 kg (galette plate)"
-    },
-    {
       "item": "Porc haché",
       "quantite": "~500 g (~1,1 lb)",
       "date_achat": "2026-12-13",
@@ -77,6 +70,13 @@
   ],
   "frigo": [
     {
+      "item": "Gratin de fusilli au bœuf (cuisiné maison)",
+      "quantite": "~6 portions (frigo / à congeler)",
+      "date_achat": "2026-12-28",
+      "cout_estime": 19.80,
+      "note": "~3,30 $/portion — 3 à 4 jours frigo ou 3 mois congélateur"
+    },
+    {
       "item": "Œufs calibre gros (Sans Nom)",
       "quantite": "Plateau de 30 œufs",
       "date_achat": "2026-12-28",
@@ -85,16 +85,16 @@
     },
     {
       "item": "Fromage Saputo Mozzarellissima",
-      "quantite": "1 bloc (500 g)",
+      "quantite": "~½ bloc (~250 g restants)",
       "date_achat": "2026-12-28",
-      "cout_estime": 5.55,
-      "note": "Maxi Portland — se conserve scellé au frigo ou râpé au congélateur"
+      "cout_estime": 2.78,
+      "note": "Maxi Portland — moitié restante après le gratin de fusilli (scellé ou râpé au congélateur)"
     },
     {
       "item": "Crème 15 % à cuisson Québon",
-      "quantite": "1 contenant (473 ml)",
+      "quantite": "~390 ml restants (entamée)",
       "date_achat": "2026-12-28",
-      "cout_estime": 3.44,
+      "cout_estime": 2.86,
       "note": "Maxi Portland — version à cuisson confirmée"
     },
     {
@@ -106,10 +106,10 @@
     },
     {
       "item": "Poivrons doux rouges",
-      "quantite": "2 poivrons (0,550 kg)",
+      "quantite": "1 poivron (~275 g)",
       "date_achat": "2026-12-28",
-      "cout_estime": 7.27,
-      "note": "Super C Portland — 1 pour le chili végé + 1 pour le gratin de fusilli (ou congelable en dés)"
+      "cout_estime": 3.63,
+      "note": "Super C Portland — réservé pour le chili végétarien"
     },
     {
       "item": "Pommes (Délices du Marché)",
@@ -190,7 +190,7 @@
     },
     {
       "item": "Oignons jaunes",
-      "quantite": "1 filet (~6 à 8 oignons)",
+      "quantite": "1 filet (~5 à 7 oignons)",
       "note": "Étagère du bas"
     },
     {
@@ -222,15 +222,11 @@
       "quantite": "1 grosse boîte (796 ml)"
     },
     {
-      "item": "Tomates en dés Unico",
-      "quantite": "1 grosse boîte (796 ml)"
-    },
-    {
       "item": "Pâte de tomate Sans Nom (156 ml)",
-      "quantite": "2 boîtes",
+      "quantite": "1 boîte (156 ml)",
       "date_achat": "2026-12-28",
-      "cout_estime": 2.58,
-      "note": "Maxi Portland — pour gratin de fusilli et poulet mijoté"
+      "cout_estime": 1.29,
+      "note": "Maxi Portland — restante pour chili végé ou poulet mijoté"
     },
     {
       "item": "Boisson d'avoine non sucrée Silk",
@@ -301,7 +297,7 @@
     },
     {
       "item": "Pâtes fusilli (Sans nom)",
-      "quantite": "1 sac (900 g)"
+      "quantite": "~525 g restants (sac 900 g entamé)"
     },
     {
       "item": "Pâtes alimentaires Selection",

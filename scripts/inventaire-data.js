@@ -21,7 +21,6 @@
         'Éviter les achats frais périssables pour la semaine immédiate. Cibler le longue conservation / à congeler et écouler les réserves.'
     },
     congelateur: [
-      { item: 'Bœuf haché mi-maigre', quantite: '~500 g (~1,1 lb)', date_achat: '2026-12-13', cout_estime: 8.28, note: "Moitié restante d'un paquet d'1 kg (galette plate)" },
       { item: 'Porc haché', quantite: '~500 g (~1,1 lb)', date_achat: '2026-12-13', cout_estime: 6.0, note: "Moitié restante d'un paquet d'1 kg (galette plate)" },
       { item: 'Mélange de légumes surgelés (pois, carottes, maïs, haricots verts)', quantite: '1 sac', note: 'Panier du congélateur coffre' },
       { item: 'Bleuets sauvages surgelés (PC)', quantite: '1 sac', note: 'Panier du congélateur coffre' },
@@ -32,11 +31,12 @@
       { item: 'Pain aux raisins Sun-Maid', quantite: '1 pain', date_achat: '2026-12-19', cout_estime: 3.99, note: 'Super C Portland — déjeuners / congélateur' }
     ],
     frigo: [
+      { item: 'Gratin de fusilli au bœuf (cuisiné maison)', quantite: '~6 portions (frigo / à congeler)', date_achat: '2026-12-28', cout_estime: 19.8, note: '~3,30 $/portion — 3 à 4 jours frigo ou 3 mois congélateur' },
       { item: 'Œufs calibre gros (Sans Nom)', quantite: 'Plateau de 30 œufs', date_achat: '2026-12-28', cout_estime: 10.19, note: 'Maxi Portland (0,34 $/œuf)' },
-      { item: 'Fromage Saputo Mozzarellissima', quantite: '1 bloc (500 g)', date_achat: '2026-12-28', cout_estime: 5.55, note: 'Maxi Portland — scellé ou râpé au congélo' },
-      { item: 'Crème 15 % à cuisson Québon', quantite: '1 contenant (473 ml)', date_achat: '2026-12-28', cout_estime: 3.44, note: 'Maxi Portland — à cuisson confirmée' },
+      { item: 'Fromage Saputo Mozzarellissima', quantite: '~½ bloc (~250 g restants)', date_achat: '2026-12-28', cout_estime: 2.78, note: 'Maxi Portland — moitié restante après le gratin de fusilli (scellé ou râpé au congélateur)' },
+      { item: 'Crème 15 % à cuisson Québon', quantite: '~390 ml restants (entamée)', date_achat: '2026-12-28', cout_estime: 2.86, note: 'Maxi Portland — version à cuisson confirmée' },
       { item: 'Yogourt classique Liberté (vanille)', quantite: '1 pot (650 g)', date_achat: '2026-12-28', cout_estime: 3.33, note: 'Maxi Portland' },
-      { item: 'Poivrons doux rouges', quantite: '2 poivrons (0,550 kg)', date_achat: '2026-12-28', cout_estime: 7.27, note: 'Super C Portland — 1 chili végé + 1 gratin fusilli' },
+      { item: 'Poivrons doux rouges', quantite: '1 poivron (~275 g)', date_achat: '2026-12-28', cout_estime: 3.63, note: 'Super C Portland — réservé pour le chili végétarien' },
       { item: 'Pommes (Délices du Marché)', quantite: '1 sac', date_achat: '2026-12-28', cout_estime: 4.19, note: 'Maxi Portland' },
       { item: 'Mandarines (Délices du Marché)', quantite: '1 sac / boîte', date_achat: '2026-12-28', cout_estime: 3.99, note: 'Maxi Portland' },
       { item: 'Carottes', quantite: 'Restes sac 3 lb', date_achat: '2026-12-13' },
@@ -52,13 +52,12 @@
     ],
     garde_manger: [
       { item: 'Pommes de terre Russet', quantite: 'Restes sac 10 lb', date_achat: '2026-12-13' },
-      { item: 'Oignons jaunes', quantite: '1 filet (~6 à 8 oignons)' },
+      { item: 'Oignons jaunes', quantite: '1 filet (~5 à 7 oignons)' },
       { item: 'Ail', quantite: 'Restes paquet 90 g', date_achat: '2026-12-13' },
       { item: "Huile d'olive extra vierge", quantite: '1 bouteille', date_achat: '2026-12-13' },
       { item: 'Huile végétale / canola', quantite: '1 bouteille' },
       { item: 'Tomates italiennes en dés', quantite: '1 grosse boîte (796 ml)' },
-      { item: 'Tomates en dés Unico', quantite: '1 grosse boîte (796 ml)' },
-      { item: 'Pâte de tomate Sans Nom (156 ml)', quantite: '2 boîtes', date_achat: '2026-12-28', cout_estime: 2.58, note: 'Maxi Portland' },
+      { item: 'Pâte de tomate Sans Nom (156 ml)', quantite: '1 boîte (156 ml)', date_achat: '2026-12-28', cout_estime: 1.29, note: 'Maxi Portland — restante pour chili végé ou poulet mijoté' },
       { item: "Boisson d'avoine non sucrée Silk", quantite: '1 contenant aseptique', date_achat: '2026-12-28', cout_estime: 3.0, note: 'Maxi Portland — réfrigérer après ouverture' },
       { item: 'Bananes', quantite: '1,10 kg', date_achat: '2026-12-28', cout_estime: 1.91, note: 'Comptoir — Maxi Portland' },
       { item: 'Mangue rouge', quantite: '1 unité', date_achat: '2026-12-28', cout_estime: 1.0, note: 'Comptoir / frigo — Maxi Portland' },
@@ -72,7 +71,7 @@
       { item: 'Soupe aux pois Habitant', quantite: '1 grosse boîte (796 ml)' },
       { item: 'Lait évaporé Carnation', quantite: '1 boîte' },
       { item: 'Thon en conserve', quantite: '1 petite boîte' },
-      { item: 'Pâtes fusilli (Sans nom)', quantite: '1 sac (900 g)' },
+      { item: 'Pâtes fusilli (Sans nom)', quantite: '~525 g restants (sac 900 g entamé)' },
       { item: 'Pâtes alimentaires Selection', quantite: '3 sacs (900 g ch.)', date_achat: '2026-12-19', cout_estime: 5.0, note: 'Super C Portland' },
       { item: 'Lait de coco Lucky Koi (400 ml)', quantite: '2 boîtes', date_achat: '2026-12-19', cout_estime: 1.98, note: 'Super C Portland' },
       { item: 'Quinoa biologique', quantite: '1 grand sac (2,04 kg, entamé)' },
