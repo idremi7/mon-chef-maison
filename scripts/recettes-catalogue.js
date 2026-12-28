@@ -143,7 +143,7 @@
       tag: 'Plat au four • 6 portions • Congelable',
       meta: 'Prép. 15 min • Cuisson 35 min • 375 °F',
       filtres: ['boeuf', 'congelable'],
-      motsCles: 'gratin fusilli pates boeuf hache sauce tomate fromage mozzarella cheddar four congelable',
+      motsCles: 'gratin fusilli pates boeuf hache sauce tomate fromage mozzarella cheddar poivron creme four congelable',
       menuParDefaut: false,
       ingredientsCles: [
         { nom: 'Bœuf haché', cles: ['boeuf hache'] },
@@ -156,7 +156,14 @@
         { nom: 'Ail', cles: ['ail'] },
         { nom: 'Herbes & huile', cles: ['herbes', 'origan', 'huile'] }
       ],
-      imagesEtapes: []
+      imagesEtapes: [
+        'recettes/gratin-fusilli-boeuf-etape-1.jpg',
+        'recettes/gratin-fusilli-boeuf-etape-2.jpg',
+        'recettes/gratin-fusilli-boeuf-etape-3.jpg',
+        'recettes/gratin-fusilli-boeuf-etape-4.jpg',
+        'recettes/gratin-fusilli-boeuf-etape-5.jpg',
+        'recettes/gratin-fusilli-boeuf-etape-6.jpg'
+      ]
     },
     {
       slug: 'poulet-mijote-ail-tomates',

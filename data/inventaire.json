@@ -77,6 +77,55 @@
   ],
   "frigo": [
     {
+      "item": "Œufs calibre gros (Sans Nom)",
+      "quantite": "Plateau de 30 œufs",
+      "date_achat": "2026-12-28",
+      "cout_estime": 10.19,
+      "note": "Maxi Portland (0,34 $/œuf)"
+    },
+    {
+      "item": "Fromage Saputo Mozzarellissima",
+      "quantite": "1 bloc (500 g)",
+      "date_achat": "2026-12-28",
+      "cout_estime": 5.55,
+      "note": "Maxi Portland — se conserve scellé au frigo ou râpé au congélateur"
+    },
+    {
+      "item": "Crème 15 % à cuisson Québon",
+      "quantite": "1 contenant (473 ml)",
+      "date_achat": "2026-12-28",
+      "cout_estime": 3.44,
+      "note": "Maxi Portland — version à cuisson confirmée"
+    },
+    {
+      "item": "Yogourt classique Liberté (vanille)",
+      "quantite": "1 pot (650 g)",
+      "date_achat": "2026-12-28",
+      "cout_estime": 3.33,
+      "note": "Maxi Portland"
+    },
+    {
+      "item": "Poivrons doux rouges",
+      "quantite": "2 poivrons (0,550 kg)",
+      "date_achat": "2026-12-28",
+      "cout_estime": 7.27,
+      "note": "Super C Portland — 1 pour le chili végé + 1 pour le gratin de fusilli (ou congelable en dés)"
+    },
+    {
+      "item": "Pommes (Délices du Marché)",
+      "quantite": "1 sac",
+      "date_achat": "2026-12-28",
+      "cout_estime": 4.19,
+      "note": "Maxi Portland (6,99 $ − 2,80 $ rabais)"
+    },
+    {
+      "item": "Mandarines (Délices du Marché)",
+      "quantite": "1 sac / boîte",
+      "date_achat": "2026-12-28",
+      "cout_estime": 3.99,
+      "note": "Maxi Portland"
+    },
+    {
       "item": "Carottes",
       "quantite": "Restes sac 3 lb",
       "date_achat": "2026-12-13"
@@ -175,6 +224,34 @@
     {
       "item": "Tomates en dés Unico",
       "quantite": "1 grosse boîte (796 ml)"
+    },
+    {
+      "item": "Pâte de tomate Sans Nom (156 ml)",
+      "quantite": "2 boîtes",
+      "date_achat": "2026-12-28",
+      "cout_estime": 2.58,
+      "note": "Maxi Portland — pour gratin de fusilli et poulet mijoté"
+    },
+    {
+      "item": "Boisson d'avoine non sucrée Silk",
+      "quantite": "1 contenant aseptique",
+      "date_achat": "2026-12-28",
+      "cout_estime": 3.00,
+      "note": "Maxi Portland — longue conservation (réfrigérer après ouverture)"
+    },
+    {
+      "item": "Bananes",
+      "quantite": "1,10 kg",
+      "date_achat": "2026-12-28",
+      "cout_estime": 1.91,
+      "note": "Comptoir — Maxi Portland"
+    },
+    {
+      "item": "Mangue rouge",
+      "quantite": "1 unité",
+      "date_achat": "2026-12-28",
+      "cout_estime": 1.00,
+      "note": "Comptoir / frigo — Maxi Portland"
     },
     {
       "item": "Maïs en crème (Sans nom)",
