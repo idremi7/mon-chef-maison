@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Mon Chef Maison" />
   <link rel="manifest" href="../manifest.json" />
   <link rel="apple-touch-icon" href="../assets/icon-180.png" />
-  <title>Liste d'épicerie — Mon Chef Maison</title>
+  <title>Liste d'épicerie — Maxi Portland (28 déc. 2026)</title>
   <style>
     :root {
       --bg: #f6f1e7;
@@ -30,129 +30,294 @@
 
     body {
       margin: 0;
-      padding: 2rem 1rem 3rem;
+      padding: 1.5rem 1rem 3rem;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
-    .top-bar {
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
       margin-bottom: 1rem;
     }
 
-    .btn-back {
-      display: inline-block;
-      background: var(--paper);
-      color: var(--ink);
-      border: 1.5px solid var(--border);
+    .btn-back,
+    .btn-reset,
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       padding: 0.48rem 0.9rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       border-radius: 6px;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    .btn-back:hover {
+    .btn-back,
+    .btn-reset {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-back:hover,
+    .btn-reset:hover {
       background: var(--soft);
       border-color: var(--accent);
     }
 
-    .status-card {
-      background: var(--paper);
-      border: 1.5px solid var(--border);
-      border-left: 6px solid var(--herb);
-      border-radius: 10px;
-      padding: 1.75rem 1.85rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .eyebrow {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--herb);
-      margin-bottom: 0.3rem;
-    }
-
-    h1 {
-      margin: 0 0 0.65rem;
-      font-size: 1.65rem;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-
-    p {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      align-items: center;
-    }
-
-    .btn-primary {
+    .btn-print {
       background: var(--accent);
       color: #ffffff;
       border: 2px solid var(--accent);
-      padding: 0.6rem 1.15rem;
-      border-radius: 6px;
-      font-size: 0.93rem;
-      font-weight: 600;
-      text-decoration: none;
     }
 
-    .btn-primary:hover {
+    .btn-print:hover {
       background: var(--accent-dark);
       border-color: var(--accent-dark);
     }
 
-    .btn-secondary {
+    .sheet {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.55rem 1.5rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      border-bottom: 2.5px solid var(--line);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--herb);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.2rem;
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+
+    .store-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-badge {
+      font-size: 0.84rem;
+      font-weight: 700;
       background: var(--soft);
-      color: var(--ink);
+      color: var(--accent-dark);
       border: 1.5px solid #e7cfa8;
-      padding: 0.58rem 1rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h2 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin: 1.15rem 0 0.45rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.25rem;
+    }
+
+    .grocery-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .grocery-list li {
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .grocery-list li:last-child {
+      border-bottom: none;
+    }
+
+    .item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.55rem 0.2rem;
+      cursor: pointer;
+    }
+
+    .item-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.1rem;
+      accent-color: var(--herb);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .item-note {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .item-note a {
+      color: var(--accent-dark);
       font-weight: 600;
       text-decoration: none;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
+    .item-note a:hover {
+      text-decoration: underline;
+    }
+
+    .item-price {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      white-space: nowrap;
+      margin-left: 0.5rem;
+    }
+
+    .item-label input:checked + .item-content .item-title {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .item-label input:checked + .item-content .item-note {
+      opacity: 0.5;
+    }
+
+    .item-label input:checked ~ .item-price {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+
+    .summary-box {
+      margin-top: 1.25rem;
+      background: var(--soft);
+      border: 1px solid #e7cfa8;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .summary-total {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.4in;
     }
 
     @media print {
       :root {
         --bg: #ffffff;
         --paper: #ffffff;
-        --ink: #111111;
-        --muted: #4a4a4a;
-        --accent: #111111;
-        --herb: #111111;
-        --border: #cfcfcf;
-        --soft: #f7f7f7;
+        --ink: #000000;
+        --muted: #333333;
+        --accent: #000000;
+        --accent-dark: #000000;
+        --herb: #000000;
+        --line: #000000;
+        --border: #999999;
+        --soft: #f5f5f5;
       }
+
       body {
         background: #ffffff;
         padding: 0;
+        font-size: 9.5pt;
       }
-      .top-bar {
-        display: none;
+
+      .toolbar,
+      .footer-links {
+        display: none !important;
       }
-      .status-card {
+
+      .sheet {
         box-shadow: none;
-        border: 2px solid #222222;
+        border: 1.5px solid #000000;
+        padding: 0.85rem 1rem;
+      }
+
+      .item-label input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #000000;
+        background: #ffffff;
+      }
+
+      .item-label input:checked + .item-content .item-title,
+      .item-label input:checked ~ .item-price {
+        text-decoration: none;
+        opacity: 1;
       }
     }
   </style>
@@ -160,24 +325,205 @@
 </head>
 <body data-nav-primary="true">
   <div class="container">
-    <div class="top-bar">
+    <div class="toolbar">
       <a class="btn-back" href="../index.html">← Retour au carnet</a>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn-reset" id="btn-reset">Réinitialiser</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimer (1 page N&amp;B)</button>
+      </div>
     </div>
 
-    <main class="status-card">
-      <div class="eyebrow">Épicerie complétée ✓</div>
-      <h1>Aucune liste d'épicerie en attente</h1>
-      <p>
-        Votre dernière épicerie (19 déc. 2026 — Super C Portland, 3050 Boul. de Portland) a été archivée et ajoutée à l'inventaire.
-        Revenez ici lors de la prochaine analyse de circulaires!
-      </p>
-      <div class="actions">
-        <a class="btn-primary" href="archives/2026-12-19.html">Voir l'archive du 19 déc. 2026 (24,63 $) →</a>
-        <a class="btn-secondary" href="plan-prep.html">Guide de préparation &amp; congélation</a>
-        <a class="btn-secondary" href="archives/2026-12-13.html">Archive du 13 déc. 2026</a>
+    <main class="sheet">
+      <header>
+        <div>
+          <div class="eyebrow">Circulaire du 24 au 30 décembre 2026 • 1 seul arrêt</div>
+          <h1>Liste d'épicerie — Essentiels &amp; spéciaux</h1>
+          <div class="store-meta"><strong>Maxi Portland</strong> — 3025 Boulevard de Portland, Sherbrooke, QC J1L 2Y7</div>
+        </div>
+        <span class="progress-badge" id="progress-badge">0 / 9 cochés</span>
+      </header>
+
+      <h2>Produits laitiers &amp; œufs</h2>
+      <ul class="grocery-list">
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="oeufs-12" />
+            <span class="item-content">
+              <span class="item-title">Œufs blancs gros — 12 unités (Sans Nom)</span>
+              <span class="item-note">Prix courant à vérifier sur place • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">~4,00 $</span>
+          </label>
+        </li>
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="yogourt-liberte" />
+            <span class="item-content">
+              <span class="item-title">Yogourt classique Liberté (650 g)</span>
+              <span class="item-note">Spécial circulaire 24–30 déc. (+ pts PC Optimum sur formats sélectionnés) • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">3,33 $</span>
+          </label>
+        </li>
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="creme" />
+            <span class="item-content">
+              <span class="item-title">Crème 15 % ou 35 % (Lactantia / Natrel — 250 ou 473 ml)</span>
+              <span class="item-note">Pour café, sauces ou gratins • prix selon format • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">~3,29 $</span>
+          </label>
+        </li>
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="fromage-bloc" />
+            <span class="item-content">
+              <span class="item-title">Fromage en bloc (ex. Saputo — cheddar ou mozzarella, ~400 g)</span>
+              <span class="item-note">Rabais circulaire Maxi • se râpe et se congèle très bien pour les gratins • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">~4,99 $</span>
+          </label>
+        </li>
+      </ul>
+
+      <h2>Fruits frais</h2>
+      <ul class="grocery-list">
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="mangues" />
+            <span class="item-content">
+              <span class="item-title">Mangues fraîches (2 à 3 unités)</span>
+              <span class="item-note">Spécial circulaire Maxi à 1,00 $/ch. • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">2,00–3,00 $</span>
+          </label>
+        </li>
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="fruits-complement" />
+            <span class="item-content">
+              <span class="item-title">Autres fruits frais au choix (bananes, pommes ou raisins)</span>
+              <span class="item-note">Selon vos envies et prix du jour (au besoin : raisins en spécial à 1,98 $ chez Super C juste en face)</span>
+            </span>
+            <span class="item-price">~3,00 $</span>
+          </label>
+        </li>
+      </ul>
+
+      <h2>Garde-manger</h2>
+      <ul class="grocery-list">
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="pate-tomates" />
+            <span class="item-content">
+              <span class="item-title">Pâte de tomate pure Sans Nom (156 ml) — 2 boîtes</span>
+              <span class="item-note">1,29 $/ch. • Pour le gratin de fusilli et le poulet mijoté ail &amp; tomates • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">2,58 $</span>
+          </label>
+        </li>
+      </ul>
+
+      <h2>Hygiène &amp; papier</h2>
+      <ul class="grocery-list">
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="papier-hygienique" />
+            <span class="item-content">
+              <span class="item-title">Papier hygiénique PC (12 = 24 roul.) OU Cashmere (15 = 30 roul.)</span>
+              <span class="item-note">Spécial Maxi : PC à 7,00 $ ou Cashmere à 8,99 $ (+ 1 000 pts PC Optimum) • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">7,00–8,99 $</span>
+          </label>
+        </li>
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="essuie-tout" />
+            <span class="item-content">
+              <span class="item-title">Essuie-tout Sponge Towels Ultra (3 = 6 rouleaux)</span>
+              <span class="item-note">Spécial Maxi 24–30 déc. (+ 1 000 pts PC Optimum) • <a href="https://www.maxi.ca" target="_blank" rel="noopener">maxi.ca ↗</a></span>
+            </span>
+            <span class="item-price">8,99 $</span>
+          </label>
+        </li>
+      </ul>
+
+      <h2>Bonus optionnel (congélateur janvier)</h2>
+      <ul class="grocery-list">
+        <li>
+          <label class="item-label">
+            <input type="checkbox" data-id="bonus-longe-porc" />
+            <span class="item-content">
+              <span class="item-title">Option : Demi-longe de porc (1,95 $/lb)</span>
+              <span class="item-note">Super aubaine cette semaine chez Maxi — à trancher en côtelettes/cubes et congeler pour janvier (exclue du total de base ci-dessous)</span>
+            </span>
+            <span class="item-price">1,95 $/lb</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="summary-box">
+        <div>
+          <strong>Total estimé avant taxes (hors bonus porc) :</strong>
+          <div style="font-size:0.8rem;color:var(--muted);">Les prix réguliers (~) sont à confirmer en rayon. Pense à scanner ta carte <strong>PC Optimum</strong>!</div>
+        </div>
+        <span class="summary-total">~39,18 $ à 42,17 $</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="plan-prep.html">Guide de préparation &amp; congélation →</a>
+        <a href="archives/2026-12-19.html">Dernière archive (19 déc. 2026) →</a>
       </div>
     </main>
   </div>
+
   <script src="../scripts/pwa.js" data-base="../" data-active="epicerie"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mcm_epicerie_2026_12_28';
+      const boxes = Array.from(document.querySelectorAll('.grocery-list input[type="checkbox"]'));
+      const badge = document.getElementById('progress-badge');
+      const resetBtn = document.getElementById('btn-reset');
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function updateBadge() {
+        const checked = boxes.filter((b) => b.checked).length;
+        badge.textContent = `${checked} / ${boxes.length} cochés`;
+      }
+
+      const state = loadState();
+      boxes.forEach((box) => {
+        const id = box.dataset.id;
+        box.checked = !!state[id];
+        box.addEventListener('change', () => {
+          state[id] = box.checked;
+          saveState(state);
+          updateBadge();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        boxes.forEach((b) => { b.checked = false; });
+        saveState({});
+        updateBadge();
+      });
+
+      updateBadge();
+    })();
+  </script>
 </body>
 </html>
